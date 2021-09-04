@@ -1,8 +1,5 @@
-
 const Project = () => {
- return (
-    <div>Project page</div>
- )
-}
+  return <div>Project page</div>;
+};
 
-export default Project
+export default Project;

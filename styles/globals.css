@@ -13,14 +13,8 @@ body {
 }
 
 @font-face {
-  font-family: 'FuturaPT';
-  src: url('./fonts/FuturaPT-Bold.ttf');
-}
-
-.futura {
-  font-family: 'FuturaPT';
-  font-size: 38px !important;
-  text-transform: uppercase;
+  font-family: "FuturaPT";
+  src: url("./fonts/FuturaPT-Bold.ttf");
 }
 
 a {
@@ -58,6 +52,12 @@ h2 {
   font-weight: normal;
 }
 
+.futura {
+  font-family: "FuturaPT";
+  font-size: 38px !important;
+  text-transform: uppercase;
+}
+
 .page {
   min-height: 100vh;
 }
@@ -73,7 +73,7 @@ h2 {
 
 .right-side {
   width: 100%;
-  flex: .5;
+  flex: 0.5;
 }
 
 .left-side {
@@ -82,3 +82,45 @@ h2 {
   flex: 1;
 }
 
+.flex-1 {
+  flex: 1;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  margin: 0 4px;
+  background-color: #3b3b3b;
+}
+
+.dot.active {
+  background-color: white;
+}
+
+.dot:first-child {
+  margin-left: 0;
+}
+
+.dot:last-child {
+  margin-right: 0;
+}
+
+.reset {
+  border: none;
+  background-color: transparent;
+}
+
+.left-arrow,
+.right-arrow {
+  padding: 20px 10px;
+  cursor: pointer;
+  transition: all 0.05s ease-in-out;
+}
+
+.left-arrow:hover {
+  transform: translateX(-10px);
+}
+
+.right-arrow:hover {
+  transform: translateX(10px);
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "sterling",
+    "src": "sterling.glb",
+    "name": "Sterling",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc consequat non orci eget ultricies. Mauris pharetra malesuada volutpat. In a sem sit amet lectus fringilla pretium. Quisque viverra elit id ligula fringilla, ut fermentum sapien gravida. Morbi id commodo ligula. Aenean varius finibus varius. Mauris quam arcu, laoreet eget massa vel, rutrum viverra metus. Sed blandit ultricies egestas. Quisque interdum semper vehicula. Sed egestas augue vel dolor commodo sollicitudin. Nam lacinia semper vulputate."
+  },
+  {
+    "id": "ble-macro",
+    "src": "marcos.glb",
+    "name": "BLE Macro Keyboard",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc consequat non orci eget ultricies. Mauris pharetra malesuada volutpat. In a sem sit amet lectus fringilla pretium. Quisque viverra elit id ligula fringilla, ut fermentum sapien gravida. Morbi id commodo ligula. Aenean varius finibus varius. Mauris quam arcu, laoreet eget massa vel, rutrum viverra metus. Sed blandit ultricies egestas. Quisque interdum semper vehicula. Sed egestas augue vel dolor commodo sollicitudin. Nam lacinia semper vulputate."
+  },
+  {
+    "id": "plant",
+    "src": "plant.glb",
+    "name": "Office Plant",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc consequat non orci eget ultricies. Mauris pharetra malesuada volutpat. In a sem sit amet lectus fringilla pretium. Quisque viverra elit id ligula fringilla, ut fermentum sapien gravida. Morbi id commodo ligula. Aenean varius finibus varius. Mauris quam arcu, laoreet eget massa vel, rutrum viverra metus. Sed blandit ultricies egestas. Quisque interdum semper vehicula. Sed egestas augue vel dolor commodo sollicitudin. Nam lacinia semper vulputate."
+  }
+]

@@ -12,6 +12,17 @@ body {
   height: 100%;
 }
 
+@font-face {
+  font-family: 'FuturaPT';
+  src: url('./fonts/FuturaPT-Bold.ttf');
+}
+
+.futura {
+  font-family: 'FuturaPT';
+  font-size: 38px !important;
+  text-transform: uppercase;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -24,6 +35,31 @@ a {
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
     monospace;
+}
+
+p {
+  font-size: 14px;
+  line-height: 24px;
+}
+
+a {
+  font-size: 14px;
+  color: white;
+}
+
+canvas {
+  display: block;
+  width: 810px;
+  height: 810px;
+}
+
+h2 {
+  font-size: 14px;
+  font-weight: normal;
+}
+
+.page {
+  min-height: 100vh;
 }
 
 .layout {
@@ -42,26 +78,7 @@ code {
 
 .left-side {
   display: flex;
+  max-width: 810px;
   flex: 1;
 }
 
-a {
-  color: white;
-}
-
-canvas {
-  display: block;
-  width: 810px;
-  height: 810px;
-  /* background-color: #131313; */
-}
-
-h1 {
-  font-size: 16px !important;
-  font-weight: normal;
-}
-
-h2 {
-  font-size: 16px;
-  font-weight: normal;
-}

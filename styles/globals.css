@@ -72,13 +72,12 @@ h2 {
 }
 
 .right-side {
-  width: 100%;
+  width: 405px;
   flex: 0.5;
 }
 
 .left-side {
   display: flex;
-  max-width: 810px;
   flex: 1;
 }
 
@@ -117,10 +116,48 @@ h2 {
   transition: all 0.05s ease-in-out;
 }
 
+.left-arrow {
+  cursor: url("../public/left-arrow.svg"), auto;
+}
+
+.right-arrow {
+  cursor: url("../public/right-arrow.svg"), auto;
+}
+
 .left-arrow:hover {
   transform: translateX(-10px);
+  opacity: 0;
 }
 
 .right-arrow:hover {
   transform: translateX(10px);
+  opacity: 0;
+}
+
+.title-nav {
+  transition: all 0.05s ease-in-out;
+  cursor: url("../public/lets-go.svg"), auto;
+}
+
+.title-nav:hover {
+  transform: translateY(10px);
+  opacity: 0;
+}
+
+.back-nav {
+  transition: all 0.05s ease-in-out;
+  cursor: url("../public/back.svg"), auto;
+}
+
+.back-nav:hover {
+  transform: translateX(-10px);
+  opacity: 0;
+}
+
+.ic-email {
+  cursor: url("../public/at-sign.svg"), auto;
+}
+
+.ic-phone {
+  cursor: url("../public/phone.svg"), auto;
 }

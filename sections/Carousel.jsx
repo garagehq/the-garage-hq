@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import cx from "classnames";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,7 +7,7 @@ import rightArrow from "../public/right-arrow.svg";
 import rightArrow2 from "../public/right-arrow-2.svg";
 
 const Dot = ({ active }) => {
-  return <div className={cx("dot", { active: active })} />;
+  return <div className={cx("dot mt2", { active: active })} />;
 };
 
 const DotsNav = ({ step, projects }) => {
@@ -37,9 +37,11 @@ const TitleNav = ({ project }) => {
   return (
     <div className="f6 flex items-center justify-center pa4 i">
       <Link href={`/projects/${project.id}`}>
-        <a className="flex items-center">
+        <a className="title-nav flex items-center pa3">
           <div className="mr2">{project.name}</div>
-          <Image src={rightArrow2} alt="Go to page" />
+          <div style={{ width: "18px" }}>
+            <Image src={rightArrow2} alt="Go to page" />
+          </div>
         </a>
       </Link>
     </div>
@@ -56,11 +58,18 @@ const Overlay = ({ step, projects, onNext, onPrev }) => {
   );
 };
 
-function Carousel({ projects }) {
+function Carousel({ selected, projects }) {
   const [step, setStep] = useState(0);
 
-  const onNext = () => setStep(Math.min(step + 1, projects.length - 1));
-  const onPrev = () => setStep(Math.max(step - 1, 0));
+  const onNext = () => setStep(step < projects.length - 1 ? step + 1 : 0);
+  const onPrev = () => setStep(step > 0 ? step - 1 : projects.length - 1);
+
+  useEffect(() => {
+    if (selected) {
+      const index = projects.findIndex((el) => el.id === selected.id);
+      setStep(index);
+    }
+  }, [selected, projects]);
 
   return (
     <>

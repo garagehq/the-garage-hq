@@ -23,11 +23,15 @@ function HomePage({ projects }) {
             dolor commodo sollicitudin. Nam lacinia semper vulputate.
           </p>
           <div className="flex items-center justify-between">
-            <a href="mailto:hello@thegarage.dev">hello@thegarage.dev</a>
-            <a href="tel:+16072845348">+1-607-BUILD-IT</a>
+            <a className="ic-email" href="mailto:hello@thegarage.dev">
+              hello@thegarage.dev
+            </a>
+            <a className="ic-phone" href="tel:+16072845348">
+              +1-607-BUILD-IT
+            </a>
           </div>
         </div>
-        <div className="left-side pa4 ba b--red relative">
+        <div className="left-side pa4 relative">
           <Carousel projects={projects} />
         </div>
       </div>

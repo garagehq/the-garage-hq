@@ -5,6 +5,7 @@ import Link from "next/link";
 import leftArrow from "../public/left-arrow.svg";
 import rightArrow from "../public/right-arrow.svg";
 import rightArrow2 from "../public/right-arrow-2.svg";
+import placeholder from "../public/placeholder.svg";
 
 const Dot = ({ active }) => {
   return <div className={cx("dot mt2", { active: active })} />;
@@ -12,7 +13,7 @@ const Dot = ({ active }) => {
 
 const DotsNav = ({ step, projects }) => {
   return (
-    <div className="pa4 flex justify-center">
+    <div className="flex justify-center">
       {projects.map((project, index) => (
         <Dot key={project} active={step === index} />
       ))}
@@ -22,7 +23,7 @@ const DotsNav = ({ step, projects }) => {
 
 const ArrowsNav = ({ onNext, onPrev }) => {
   return (
-    <div className="pa4 flex justify-between items-center flex-1">
+    <div className="flex justify-between items-center flex-1">
       <button className="reset left-arrow" onClick={onPrev}>
         <Image src={leftArrow} alt="Back arrow" />
       </button>
@@ -35,7 +36,7 @@ const ArrowsNav = ({ onNext, onPrev }) => {
 
 const TitleNav = ({ project }) => {
   return (
-    <div className="f6 flex items-center justify-center pa4 i">
+    <div className="f6 flex items-center justify-center i">
       <Link href={`/projects/${project.id}`}>
         <a className="title-nav flex items-center pa3">
           <div className="mr2">{project.name}</div>
@@ -48,21 +49,36 @@ const TitleNav = ({ project }) => {
   );
 };
 
-const Overlay = ({ step, projects, onNext, onPrev }) => {
+const Overlay = ({ step, projects, onNext, onPrev, selected }) => {
   return (
-    <div className="absolute absolute--fill flex flex-column">
+    <div
+      className={`absolute absolute--fill flex flex-column ${
+        selected ? "pa3" : "pa4"
+      }`}
+    >
       <DotsNav step={step} projects={projects} />
       <ArrowsNav onNext={onNext} onPrev={onPrev} />
-      <TitleNav project={projects[step]} />
+      <div className={selected ? "pa3" : ""}>
+        {!selected && <TitleNav project={projects[step]} />}
+      </div>
     </div>
   );
 };
 
-function Carousel({ selected, projects }) {
+function Carousel({ selected, projects, nextPage, prevPage }) {
   const [step, setStep] = useState(0);
 
-  const onNext = () => setStep(step < projects.length - 1 ? step + 1 : 0);
-  const onPrev = () => setStep(step > 0 ? step - 1 : projects.length - 1);
+  const onNext = () => {
+    const increment = step < projects.length - 1 ? step + 1 : 0;
+    nextPage && nextPage(projects[increment]);
+    setStep(increment);
+  };
+
+  const onPrev = () => {
+    const decrement = step > 0 ? step - 1 : projects.length - 1;
+    prevPage && prevPage(projects[decrement]);
+    setStep(decrement);
+  };
 
   useEffect(() => {
     if (selected) {
@@ -78,8 +94,11 @@ function Carousel({ selected, projects }) {
         projects={projects}
         onNext={onNext}
         onPrev={onPrev}
+        selected={selected}
       />
-      <div className="flex w-100 items-center justify-center">X</div>
+      <div className="flex w-100 items-center justify-center">
+        <Image src={placeholder} alt="Placeholder" />
+      </div>
     </>
   );
 }

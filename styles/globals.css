@@ -161,3 +161,9 @@ h2 {
 .ic-phone {
   cursor: url("../public/phone.svg"), auto;
 }
+
+li {
+  line-height: 24px;
+  margin-bottom: 4px;
+  font-size: 14px;
+}

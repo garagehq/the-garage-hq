@@ -82,7 +82,7 @@ function Carousel({ selected, projects, nextPage }) {
 
   const onPrev = () => {
     const decrement = step > 0 ? step - 1 : projects.length - 1;
-    nextPage && nextPage(projects[increment]);
+    nextPage && nextPage(projects[decrement]);
     setStep(decrement);
   };
 

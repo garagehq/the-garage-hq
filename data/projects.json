@@ -1,20 +1,57 @@
 [
   {
-    "id": "sterling",
-    "src": "sterling.glb",
-    "name": "Sterling",
-    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc consequat non orci eget ultricies. Mauris pharetra malesuada volutpat. In a sem sit amet lectus fringilla pretium. Quisque viverra elit id ligula fringilla, ut fermentum sapien gravida. Morbi id commodo ligula. Aenean varius finibus varius. Mauris quam arcu, laoreet eget massa vel, rutrum viverra metus. Sed blandit ultricies egestas. Quisque interdum semper vehicula. Sed egestas augue vel dolor commodo sollicitudin. Nam lacinia semper vulputate."
-  },
-  {
     "id": "ble-macro",
     "src": "marcos.glb",
     "name": "BLE Macro Keyboard",
-    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc consequat non orci eget ultricies. Mauris pharetra malesuada volutpat. In a sem sit amet lectus fringilla pretium. Quisque viverra elit id ligula fringilla, ut fermentum sapien gravida. Morbi id commodo ligula. Aenean varius finibus varius. Mauris quam arcu, laoreet eget massa vel, rutrum viverra metus. Sed blandit ultricies egestas. Quisque interdum semper vehicula. Sed egestas augue vel dolor commodo sollicitudin. Nam lacinia semper vulputate."
+    "description": "BLE 8 key macro keyboard. Circuit that is powered by an [Adafruit Bluefruit M0 Feather board](https://www.adafruit.com/product/3406). Battery powered to keep mobile and wire free. 2400mAH battery, gives up to 72 hours of continuous battery life. Utilized to make repetitive tasks like reading morning news from 10+ websites, closing tabs and opening my dev environment incredibly simple.",
+    "parts": [
+      "BLE 8 key macro keyboard",
+      "Adafruit Bluefruit M0 Feather board",
+      "2400mAH battery",
+      "3D printed body"
+    ]
   },
   {
-    "id": "plant",
-    "src": "plant.glb",
-    "name": "Office Plant",
-    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc consequat non orci eget ultricies. Mauris pharetra malesuada volutpat. In a sem sit amet lectus fringilla pretium. Quisque viverra elit id ligula fringilla, ut fermentum sapien gravida. Morbi id commodo ligula. Aenean varius finibus varius. Mauris quam arcu, laoreet eget massa vel, rutrum viverra metus. Sed blandit ultricies egestas. Quisque interdum semper vehicula. Sed egestas augue vel dolor commodo sollicitudin. Nam lacinia semper vulputate."
+    "id": "pi-camera",
+    "src": "",
+    "name": "DIY Pi Camera",
+    "description": "The Raspberry Pi Foundation came out with a really sweet HQ Camera Module this last May. With specs including a 12.3 MegaPixel sensor, C- and CS-mount lenses, and tripod mounting support - I got really excited to put my design skill to work to create an enclosure that could transform the new module into a standalone DSLM (Digital Single Lens Mirrorless). Something that I could charge up, and take with me to take pictures of personal projects, nature, and friends. So I took the time to design out an enclosure that employs a Raspberry Pi UPS, a 3.5” touchscreen, and a modular handgrip design so other DIY makers like myself can play with an open-source DSLM!",
+    "parts": [
+      "Raspberry Pi 3B+",
+      "Raspberry Pi UPS",
+      "2400mAH battery",
+      "Shutter Button",
+      "Power Button",
+      "Interchangeable Camera Lens",
+      "3D printed body"
+    ],
+    "images": [
+      "/photos/camera-1.png",
+      "/photos/camera-2.jpeg",
+      "/photos/camera-3.jpeg",
+      "/photos/camera-4.jpeg"
+    ]
+  },
+  {
+    "id": "office-wifi",
+    "src": "",
+    "name": "Office WiFi Access Point",
+    "description": "Utilized a Raspberry Pi 4B and a [generic USB WiFI dongle](https://www.amazon.com/gp/product/B093FT3H7L/ref=ppx_yo_dt_b_search_asin_title?ie=UTF8&psc=1) to create a bridged internet connection from our utility company. With the bridged internet connection we are able to create our own private WiFi AP inside our Studio Office. Still needs to add a captive portal crasher, for consistent access. Added a 1TB SSD Hard Drive and utilized [Samba](https://www.samba.org/) to network that drive. Now anyone on our private internet can access the public drive, where we can share resources like books and software",
+    "parts": [
+      "Raspberry Pi 4B",
+      "Generic USB WiFI dongle",
+      "1TB SSD Hard Drive"
+    ]
+  },
+  {
+    "id": "office-wifi",
+    "src": "",
+    "name": "Office WiFi Access Point",
+    "description": "Utilized a Raspberry Pi 4B and a [generic USB WiFI dongle](https://www.amazon.com/gp/product/B093FT3H7L/ref=ppx_yo_dt_b_search_asin_title?ie=UTF8&psc=1) to create a bridged internet connection from our utility company. With the bridged internet connection we are able to create our own private WiFi AP inside our Studio Office. Still needs to add a captive portal crasher, for consistent access. Added a 1TB SSD Hard Drive and utilized [Samba](https://www.samba.org/) to network that drive. Now anyone on our private internet can access the public drive, where we can share resources like books and software",
+    "parts": [
+      "Raspberry Pi 4B",
+      "Generic USB WiFI dongle",
+      "1TB SSD Hard Drive"
+    ]
   }
 ]

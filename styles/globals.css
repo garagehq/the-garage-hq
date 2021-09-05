@@ -52,6 +52,12 @@ h2 {
   font-weight: normal;
 }
 
+li {
+  line-height: 24px;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+
 .futura {
   font-family: "FuturaPT";
   font-size: 38px !important;
@@ -83,6 +89,10 @@ h2 {
 
 .flex-1 {
   flex: 1;
+}
+
+.object-fit {
+  object-fit: cover;
 }
 
 .dot {
@@ -163,8 +173,9 @@ h2 {
   cursor: url("../public/phone.svg"), auto;
 }
 
-li {
-  line-height: 24px;
-  margin-bottom: 4px;
-  font-size: 14px;
+.thumbnail {
+  cursor: pointer;
+}
+.thumbnail:hover {
+  outline: 1px solid white;
 }

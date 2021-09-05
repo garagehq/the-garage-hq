@@ -19,29 +19,24 @@ const ProjectPage = ({ projects }) => {
         <div className="left-side flex flex-column pa4">
           <h1 className="futura mt0 mb3">{project.name}</h1>
           <div className="mw4 mb3 bb bw1 b--white" />
-          <div className="mw7 pr4 flex-1">
-            <p className="mt3 flex-auto">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc
-              consequat non orci eget ultricies. Mauris pharetra malesuada
-              volutpat. In a sem sit amet lectus fringilla pretium. Quisque
-              viverra elit id ligula fringilla, ut fermentum sapien gravida.
-              Morbi id commodo ligula. Aenean varius finibus varius. Mauris quam
-              arcu, laoreet eget massa vel, rutrum viverra metus. Sed blandit
-              ultricies egestas. Quisque interdum semper vehicula. Sed egestas
-              augue vel dolor commodo sollicitudin. Nam lacinia semper
-              vulputate.
-            </p>
-            <p className="mt3 flex-auto">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc
-              consequat non orci eget ultricies. Mauris pharetra malesuada
-              volutpat. In a sem sit amet lectus fringilla pretium. Quisque
-              viverra elit id ligula fringilla, ut fermentum sapien gravida.
-              Morbi id commodo ligula. Aenean varius finibus varius. Mauris quam
-              arcu, laoreet eget massa vel, rutrum viverra metus. Sed blandit
-              ultricies egestas. Quisque interdum semper vehicula. Sed egestas
-              augue vel dolor commodo sollicitudin. Nam lacinia semper
-              vulputate.
-            </p>
+          <div className="flex flex-1">
+            <div className="mw7 pr4 flex-1">
+              <p className="mt3 flex-auto">{project.description}</p>
+            </div>
+            <div className="ml-auto mt3" style={{ width: "80px" }}>
+              {project?.images?.length > 0 &&
+                project.images.map((image) => (
+                  <div key={image} className="flex thumbnail mb2">
+                    <Image
+                      src={image}
+                      className="object-fit"
+                      alt="Photo"
+                      width="80px"
+                      height="40px"
+                    />
+                  </div>
+                ))}
+            </div>
           </div>
           <Link href="/">
             <a className="ic-back back-nav w-auto pa3 pb2 pl0">
@@ -59,19 +54,22 @@ const ProjectPage = ({ projects }) => {
             />
           </div>
           <div className="flex flex-column flex-1 pa4">
-            <h2 className="futura mt0 mb2">Parts</h2>
-            <div className="mw4 bb bw1 b--white" />
             <div className="flex-1">
-              <p className="mt3 flex-auto">
-                Here are the parts and pieces. Everything you would need to
-                build this device:
-              </p>
-              <ul>
-                <li>BLE 8 key macro keyboard</li>
-                <li>Adafruit Bluefruit M0 Feather board</li>
-                <li>2400mAH battery</li>
-                <li>3D printed body</li>
-              </ul>
+              {project?.parts?.length > 0 && (
+                <>
+                  <h2 className="futura mt0 mb2">Parts</h2>
+                  <div className="mw4 bb bw1 b--white" />
+                  <p className="mt3 flex-auto">
+                    Here are the parts and pieces. Everything you would need to
+                    build this device:
+                  </p>
+                  <ul>
+                    {project.parts.map((part) => (
+                      <li key={part}>{part}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
             </div>
             <div className="flex items-center justify-between">
               <a className="ic-email" href="mailto:hello@thegarage.dev">

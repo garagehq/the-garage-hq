@@ -7,15 +7,21 @@ import rightArrow from "../public/right-arrow.svg";
 import rightArrow2 from "../public/right-arrow-2.svg";
 import placeholder from "../public/placeholder.svg";
 
-const Dot = ({ active }) => {
-  return <div className={cx("dot mt2", { active: active })} />;
+const Dot = ({ active, onClick }) => {
+  return (
+    <div onClick={onClick} className={cx("dot mt2", { active: active })} />
+  );
 };
 
-const DotsNav = ({ step, projects }) => {
+const DotsNav = ({ step, projects, onSelect }) => {
   return (
     <div className="flex justify-center">
       {projects.map((project, index) => (
-        <Dot key={project} active={step === index} />
+        <Dot
+          key={project}
+          active={step === index}
+          onClick={() => onSelect(index)}
+        />
       ))}
     </div>
   );
@@ -49,14 +55,14 @@ const TitleNav = ({ project }) => {
   );
 };
 
-const Overlay = ({ step, projects, onNext, onPrev, selected }) => {
+const Overlay = ({ step, projects, onNext, onPrev, selected, onSelect }) => {
   return (
     <div
       className={`absolute absolute--fill flex flex-column ${
         selected ? "pa3" : "pa4"
       }`}
     >
-      <DotsNav step={step} projects={projects} />
+      <DotsNav onSelect={onSelect} step={step} projects={projects} />
       <ArrowsNav onNext={onNext} onPrev={onPrev} />
       <div className={selected ? "pa3" : ""}>
         {!selected && <TitleNav project={projects[step]} />}
@@ -65,7 +71,7 @@ const Overlay = ({ step, projects, onNext, onPrev, selected }) => {
   );
 };
 
-function Carousel({ selected, projects, nextPage, prevPage }) {
+function Carousel({ selected, projects, nextPage }) {
   const [step, setStep] = useState(0);
 
   const onNext = () => {
@@ -76,8 +82,13 @@ function Carousel({ selected, projects, nextPage, prevPage }) {
 
   const onPrev = () => {
     const decrement = step > 0 ? step - 1 : projects.length - 1;
-    prevPage && prevPage(projects[decrement]);
+    nextPage && nextPage(projects[increment]);
     setStep(decrement);
+  };
+
+  const onSelect = (index) => {
+    nextPage && nextPage(projects[index]);
+    setStep(index);
   };
 
   useEffect(() => {
@@ -92,9 +103,10 @@ function Carousel({ selected, projects, nextPage, prevPage }) {
       <Overlay
         step={step}
         projects={projects}
+        selected={selected}
         onNext={onNext}
         onPrev={onPrev}
-        selected={selected}
+        onSelect={onSelect}
       />
       <div className="flex w-100 items-center justify-center">
         <Image src={placeholder} alt="Placeholder" />

@@ -12,7 +12,6 @@ const ProjectPage = ({ projects }) => {
   const project = projects.find((p) => p.id === pid);
 
   const nextPage = (nextProject) => router.push(`/projects/${nextProject.id}`);
-  const prevPage = (prevProject) => router.push(`/projects/${prevProject.id}`);
 
   return (
     <div className="page white source bg-black relative courier flex flex-column items-center justify-center pa5">
@@ -57,7 +56,6 @@ const ProjectPage = ({ projects }) => {
               selected={project}
               projects={projects}
               nextPage={nextPage}
-              prevPage={prevPage}
             />
           </div>
           <div className="flex flex-column flex-1 pa4">

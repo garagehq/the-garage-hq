@@ -172,6 +172,15 @@ li {
 .ic-phone {
   cursor: url("../public/phone.svg"), auto;
 }
+.ic-close {
+  transition: all 0.05s ease-in-out;
+  cursor: url("../public/close.svg"), auto;
+}
+
+.ic-close:hover {
+  transform: translateX(10px);
+  opacity: 0;
+}
 
 .thumbnail {
   cursor: pointer;

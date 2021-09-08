@@ -13,14 +13,18 @@ const ProjectPage = ({ projects }) => {
   const router = useRouter();
   const { pid } = router.query;
   const project = projects.find((p) => p.id === pid);
-  const [showGalleryModal, setShowGalleryModal] = useState(project.images[0]);
+  const [showGalleryModal, setShowGalleryModal] = useState();
 
   const nextPage = (nextProject) => router.push(`/projects/${nextProject.id}`);
 
   return (
     <div className="page white source bg-black relative courier flex flex-column items-center justify-center pa5">
-      {showGalleryModal && (
-        <GalleryModal photos={project.images} selected={showGalleryModal} />
+      {showGalleryModal !== undefined && project.images && (
+        <GalleryModal
+          images={project.images}
+          selected={showGalleryModal}
+          onClose={() => setShowGalleryModal(undefined)}
+        />
       )}
       <div className="layout ba b--white bw1 flex w-100">
         <div className="left-side flex flex-column pa4">
@@ -32,10 +36,10 @@ const ProjectPage = ({ projects }) => {
             </div>
             <div className="ml-auto mt3" style={{ width: "80px" }}>
               {project?.images?.length > 0 &&
-                project.images.map((image) => (
+                project.images.map((image, index) => (
                   <div
-                    onClick={() => setShowGalleryModal(image)}
-                    key={image}
+                    key={index}
+                    onClick={() => setShowGalleryModal(index)}
                     className="flex thumbnail mb2"
                   >
                     <Image
@@ -58,11 +62,13 @@ const ProjectPage = ({ projects }) => {
         </div>
         <div className="right-side flex flex-column bl bw1">
           <div className="relative flex bb bw1" style={{ height: "320px" }}>
-            <Carousel
-              selected={project}
-              projects={projects}
-              nextPage={nextPage}
-            />
+            {showGalleryModal === undefined && (
+              <Carousel
+                selected={project}
+                projects={projects}
+                nextPage={nextPage}
+              />
+            )}
           </div>
           <div className="flex flex-column flex-1 pa4">
             <div className="flex-1">

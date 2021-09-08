@@ -18,7 +18,7 @@ const DotsNav = ({ step, projects, onSelect }) => {
     <div className="flex justify-center">
       {projects.map((project, index) => (
         <Dot
-          key={project}
+          key={index}
           active={step === index}
           onClick={() => onSelect(index)}
         />
@@ -91,12 +91,28 @@ function Carousel({ selected, projects, nextPage }) {
     setStep(index);
   };
 
+  const handleKeyDown = (event) => {
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      onNext();
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      onPrev();
+    }
+  };
+
   useEffect(() => {
     if (selected) {
       const index = projects.findIndex((el) => el.id === selected.id);
       setStep(index);
     }
   }, [selected, projects]);
+
+  useEffect(() => {
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  });
 
   return (
     <>

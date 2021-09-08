@@ -4,34 +4,23 @@ import Link from "next/link";
 import Image from "next/image";
 
 import Carousel from "../../sections/Carousel";
-import leftArrow from "../../public/left-arrow-2.svg";
+import leftArrow2 from "../../public/left-arrow-2.svg";
 import projects from "../../data/projects.json";
 
-const GalleryModal = ({ photos, selected }) => {
-  const [currentPhoto, setCurrentPhoto] = useState(selected);
-  console.log("currentPhoto", selected);
-  return (
-    <div className="absolute absolute--fill bg-black z-2">
-      <div className="flex items-center justify-center pa4">
-        <Image src={selected} alt="Photo" width="100%" height="100%" />
-      </div>
-    </div>
-  );
-};
+import GalleryModal from "../../sections/GalleryModal";
 
 const ProjectPage = ({ projects }) => {
   const router = useRouter();
   const { pid } = router.query;
   const project = projects.find((p) => p.id === pid);
-  const [showGalleryModal, setShowGalleryModal] = useState();
+  const [showGalleryModal, setShowGalleryModal] = useState(project.images[0]);
 
   const nextPage = (nextProject) => router.push(`/projects/${nextProject.id}`);
 
-  console.log("showGalleryModal");
   return (
     <div className="page white source bg-black relative courier flex flex-column items-center justify-center pa5">
       {showGalleryModal && (
-        <GalleryModal photos={project.photos} selected={showGalleryModal} />
+        <GalleryModal photos={project.images} selected={showGalleryModal} />
       )}
       <div className="layout ba b--white bw1 flex w-100">
         <div className="left-side flex flex-column pa4">
@@ -62,7 +51,7 @@ const ProjectPage = ({ projects }) => {
           </div>
           <Link href="/">
             <a className="ic-back back-nav w-auto pa3 pb2 pl0">
-              <Image src={leftArrow} alt="Back to home" />
+              <Image src={leftArrow2} alt="Back to home" />
               <span className="pl1 ml1">Back</span>
             </a>
           </Link>

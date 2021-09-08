@@ -179,3 +179,7 @@ li {
 .thumbnail:hover {
   outline: 1px solid white;
 }
+
+.gallery img {
+  object-fit: contain;
+}

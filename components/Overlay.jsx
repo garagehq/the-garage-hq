@@ -58,7 +58,7 @@ const TitleNav = ({ item }) => {
 const Overlay = ({ step, items, onNext, onPrev, selected, onSelect }) => {
   return (
     <div
-      className={`absolute absolute--fill flex flex-column ${
+      className={`absolute absolute--fill flex flex-column z-2 ${
         selected ? "pa3" : "pa4"
       }`}
     >

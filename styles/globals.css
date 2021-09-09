@@ -208,3 +208,7 @@ li {
 .gallery img {
   object-fit: contain;
 }
+
+canvas {
+  display: block;
+}

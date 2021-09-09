@@ -1,8 +1,28 @@
-import { useEffect, useState } from "react";
+import React, { Suspense, useRef, useEffect, useState } from "react";
 import Image from "next/image";
+import { Canvas, useFrame, useLoader } from "@react-three/fiber";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
+
 import placeholder from "../public/placeholder.svg";
 
 import Overlay from "../components/Overlay";
+import Box from "../components/Box";
+
+const Placeholder = () => <Image src={placeholder} alt="Placeholder" />;
+
+function AsyncResource(props) {
+  const ref = useRef();
+  const gltf = useLoader(GLTFLoader, props.url);
+  useFrame((state, delta) => {
+    ref.current.rotation.y += 0.001;
+  });
+
+  return (
+    <mesh {...props} ref={ref}>
+      <primitive object={gltf.scene} />
+    </mesh>
+  );
+}
 
 function Carousel({ selected, projects, nextPage }) {
   const [step, setStep] = useState(0);
@@ -58,7 +78,19 @@ function Carousel({ selected, projects, nextPage }) {
         onSelect={onSelect}
       />
       <div className="flex w-100 items-center justify-center">
-        <Image src={placeholder} alt="Placeholder" />
+        <Canvas>
+          <ambientLight />
+          <pointLight position={[10, 10, 10]} />
+          <Suspense fallback={<Box position={[0, 0, 0]} />}>
+            <AsyncResource
+              url={projects[step].scan}
+              position={[0, 0, 0]}
+              rotation-y={1.2}
+              k
+              scale={3}
+            />
+          </Suspense>
+        </Canvas>
       </div>
     </>
   );

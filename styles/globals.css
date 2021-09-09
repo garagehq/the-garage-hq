@@ -77,6 +77,13 @@ li {
   font-family: "Source Code Pro", monospace;
 }
 
+.callout {
+  font-weight: 300;
+  font-family: "FuturaPT";
+  font-size: 34px;
+  line-height: 42px;
+}
+
 .right-side {
   width: 405px;
   flex: 0.5;
@@ -180,6 +187,15 @@ li {
 .ic-close:hover {
   transform: translateX(10px);
   opacity: 0;
+}
+
+.ic-see-more {
+  transition: all 0.05s ease-in-out;
+  cursor: url("../public/eyes.svg"), auto;
+}
+
+.ic-see-more:hover {
+  opacity: 0.8;
 }
 
 .thumbnail {

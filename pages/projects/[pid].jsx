@@ -28,9 +28,9 @@ const ProjectPage = ({ projects }) => {
       )}
       <div className="layout ba b--white bw1 flex w-100">
         <div className="left-side flex flex-column pa4">
-          <h1 className="futura mt0 mb3">{project.name}</h1>
-          <div className="mw4 mb3 bb bw1 b--white" />
-          <div className="flex flex-1">
+          <h1 className="futura mt3 mb3 mh3">{project.name}</h1>
+          <div className="mw4 mb3 bb bw1 b--white mh3" />
+          <div className="flex flex-1 mh3">
             <div className="mw7 pr4 flex-1">
               <p className="mt3 flex-auto">{project.description}</p>
             </div>
@@ -54,7 +54,7 @@ const ProjectPage = ({ projects }) => {
             </div>
           </div>
           <Link href="/">
-            <a className="ic-back back-nav w-auto pa3 pb2 pl0">
+            <a className="ic-back back-nav w-auto pa3 pb2 pl0 ma3">
               <Image src={leftArrow2} alt="Back to home" />
               <span className="pl1 ml1">Back</span>
             </a>

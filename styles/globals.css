@@ -17,6 +17,11 @@ body {
   src: url("./fonts/FuturaPT-Bold.ttf");
 }
 
+@font-face {
+  font-family: "FuturaPT-Medium";
+  src: url("./fonts/FuturaPT-Medium.ttf");
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -63,6 +68,10 @@ li {
   text-transform: uppercase;
 }
 
+.futura-medium {
+  font-family: "FuturaPT-Medium";
+}
+
 .f1 {
   font-size: 38px !important;
 }
@@ -92,7 +101,7 @@ li {
 }
 
 .right-side {
-  width: 560px;
+  width: 480px;
 }
 
 .left-side {
@@ -236,13 +245,4 @@ canvas {
 .nav-link:hover {
   border-top: 3px solid white;
   border-bottom: 3px solid white;
-}
-
-.nav {
-  border-top: 3px solid black;
-  transition: all 0.05s ease-in-out;
-}
-
-.nav:hover {
-  border-top: 3px solid white;
 }

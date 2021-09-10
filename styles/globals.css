@@ -60,8 +60,11 @@ li {
 
 .futura {
   font-family: "FuturaPT";
-  font-size: 38px !important;
   text-transform: uppercase;
+}
+
+.f1 {
+  font-size: 38px !important;
 }
 
 .page {
@@ -84,9 +87,12 @@ li {
   line-height: 42px;
 }
 
+.lh-extra-copy {
+  line-height: 2;
+}
+
 .right-side {
-  width: 405px;
-  flex: 0.5;
+  width: 560px;
 }
 
 .left-side {
@@ -209,6 +215,34 @@ li {
   object-fit: contain;
 }
 
+.bw1 {
+  border-width: 3px;
+}
+
 canvas {
   display: block;
+}
+
+.nav-link {
+  cursor: pointer;
+  border-top: 3px solid black;
+  border-bottom: 3px solid black;
+  border-top: 3px solid black;
+}
+
+.nav-link:first-child {
+  border-top: 3px solid white;
+}
+.nav-link:hover {
+  border-top: 3px solid white;
+  border-bottom: 3px solid white;
+}
+
+.nav {
+  border-top: 3px solid black;
+  transition: all 0.05s ease-in-out;
+}
+
+.nav:hover {
+  border-top: 3px solid white;
 }

@@ -3,7 +3,7 @@
     "id": "ble-macro",
     "src": "marcos.glb",
     "name": "BLE Macro Keyboard",
-    "scan": "/scans/macros.glb",
+    "scan": "/scans/sterling.glb",
     "description": "BLE 8 key macro keyboard. Circuit that is powered by an [Adafruit Bluefruit M0 Feather board](https://www.adafruit.com/product/3406). Battery powered to keep mobile and wire free. 2400mAH battery, gives up to 72 hours of continuous battery life. Utilized to make repetitive tasks like reading morning news from 10+ websites, closing tabs and opening my dev environment incredibly simple.",
     "parts": [
       "BLE 8 key macro keyboard",

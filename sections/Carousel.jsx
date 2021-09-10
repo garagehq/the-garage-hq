@@ -8,8 +8,6 @@ import placeholder from "../public/placeholder.svg";
 import Overlay from "../components/Overlay";
 import Box from "../components/Box";
 
-const Placeholder = () => <Image src={placeholder} alt="Placeholder" />;
-
 function AsyncResource(props) {
   const ref = useRef();
   const gltf = useLoader(GLTFLoader, props.url);
@@ -69,14 +67,6 @@ function Carousel({ selected, projects, nextPage }) {
 
   return (
     <>
-      <Overlay
-        step={step}
-        items={projects}
-        selected={selected}
-        onNext={onNext}
-        onPrev={onPrev}
-        onSelect={onSelect}
-      />
       <div className="flex w-100 items-center justify-center">
         <Canvas>
           <ambientLight />

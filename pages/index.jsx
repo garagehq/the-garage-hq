@@ -1,39 +1,46 @@
 import { useRouter } from "next/router";
 import { useState } from "react";
 import Image from "next/image";
-import projects from "../data/projects.json";
-import arrowsIcon from "../public/up-arrows.svg";
 
 import Placeholder from "../components/Placeholder";
 
-const Menu = ({ projects }) => {
+const NavLink = ({ children, to }) => {
   const router = useRouter();
   return (
-    <div className="bg-black absolute right-0 left-0 bottom-0 menu f6 futura-medium">
-      <div
-        onClick={() => router.push("/about")}
-        className="nav-link center ttu pv3 ph4"
-      >
-        About us
-      </div>
-      <div
-        onClick={() => router.push(`/projects/${projects[0].id}`)}
-        className="nav-link center ttu pv3 ph4"
-      >
-        Projects
-      </div>
-      <div
-        onClick={() => router.push("/contact")}
-        className="nav-link center ttu pv3 ph4"
-      >
-        Contact us
-      </div>
+    <div
+      onClick={() => router.push(to)}
+      className="bg-black ba b--white nav-link ttu pv2 ph3 mb3 tc"
+      style={{ width: "120px" }}
+    >
+      {children}
     </div>
   );
 };
 
-function HomePage({ projects }) {
-  const [showMenu, setShowMenu] = useState(true);
+const NavigationMenu = () => {
+  return (
+    <div className="absolute right-1 bottom-1 menu f6 futura-medium mb4">
+      <NavLink to="/work">Our Work</NavLink>
+      <NavLink to="/services">Services</NavLink>
+      <NavLink to="/about">About us</NavLink>
+    </div>
+  );
+};
+
+const MenuButton = ({ showMenu, onClick }) => {
+  return (
+    <div
+      className="futura-medium pointer ba b--white pv2 tc ttu f6"
+      onClick={onClick}
+      style={{ width: "120px" }}
+    >
+      {showMenu ? "Close Menu" : "Show Menu"}
+    </div>
+  );
+};
+
+function HomePage() {
+  const [showMenu, setShowMenu] = useState(false);
   return (
     <div className="page white source bg-black relative courier flex flex-column items-center justify-center pa5">
       <div className="layout ba b--white bw1 flex flex-row-reverse w-100">
@@ -54,36 +61,31 @@ function HomePage({ projects }) {
                 creative applications.
               </p>
             </div>
-            {showMenu && <Menu projects={projects} />}
           </div>
-          <div className="flex futura-medium items-center justify-between">
-            <div
-              className="pointer pv3 ph4"
-              onClick={() => setShowMenu(!showMenu)}
-            >
-              <span className="mr1 ttu f6">Menu</span>
-              <Image src={arrowsIcon} alt="menu arrows" width="14px" />
-            </div>
-            <div>
-              <a
-                className="futura-medium ic-phone flex f6 pv3 ph4"
-                href="tel:+16072845348"
-              >
-                +1-607-BUILD-IT
-              </a>
-            </div>
+          <div className="flex futura-medium items-center justify-between mb2 ttu">
+            <a className="ic-email pv3 ph4" href="mailto:hello@thegarage.dev">
+              hello@thegarage.dev
+            </a>
+            <a className="ic-phone flex f6 pv3 ph4" href="tel:+16072845348">
+              +1-607-BUILD-IT
+            </a>
           </div>
         </div>
         <div className="left-side pa4 relative">
           <div className="flex w-100 items-center justify-center">
             <Placeholder />
           </div>
+          <div className="absolute bottom-1 right-1">
+            <MenuButton
+              showMenu={showMenu}
+              onClick={() => setShowMenu(!showMenu)}
+            />
+          </div>
+          {showMenu && <NavigationMenu onClose={() => setShowMenu(false)} />}
         </div>
       </div>
     </div>
   );
 }
-
-HomePage.getInitialProps = () => ({ projects: projects });
 
 export default HomePage;

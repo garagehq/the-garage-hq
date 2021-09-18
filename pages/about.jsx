@@ -39,23 +39,16 @@ const About = () => {
             </p>
           </div>
           <Link href="/">
-            <a className="ic-back back-nav w-auto pa3 pb2 pl0 ma3">
+            <a className="ic-back back-nav w-auto pl0 mh3">
               <Image src={leftArrow2} alt="Back to home" />
-              <span className="pl1 ml1">Back</span>
+              <span className="pl1 ml1 futura-medium ttu">Back</span>
             </a>
           </Link>
         </div>
         <div className="right-side flex flex-column">
           <div className="flex flex-column flex-1 pa4">
-            <div className="flex-1 flex flex-column pt6 items-center">
-              <Image
-                src={building}
-                alt="Building"
-                width="340px"
-                height="340px"
-              />
-            </div>
-            <div className="flex items-center justify-between">
+            <div className="flex-1 flex flex-column pt6 items-center"></div>
+            <div className="flex items-center justify-between futura-medium ttu">
               <a className="ic-email" href="mailto:hello@thegarage.dev">
                 hello@thegarage.dev
               </a>

@@ -225,7 +225,7 @@ li {
 }
 
 .bw1 {
-  border-width: 3px;
+  border-width: 3px !important;
 }
 
 canvas {
@@ -234,15 +234,4 @@ canvas {
 
 .nav-link {
   cursor: pointer;
-  border-top: 3px solid black;
-  border-bottom: 3px solid black;
-  border-top: 3px solid black;
-}
-
-.nav-link:first-child {
-  border-top: 3px solid white;
-}
-.nav-link:hover {
-  border-top: 3px solid white;
-  border-bottom: 3px solid white;
 }

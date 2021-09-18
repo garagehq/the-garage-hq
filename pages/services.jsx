@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import leftArrow2 from "../public/left-arrow-2.svg";
-import building from "../public/building.svg";
 
 const ServicesPage = () => {
   return (
@@ -10,6 +9,7 @@ const ServicesPage = () => {
         <div className="left-side flex flex-column pa4">
           <h1 className="futura mt3 mb3 mh3">Services</h1>
           <div className="mw4 mb3 bb bw1 b--white mh3" />
+          <div className="flex-1" />
           <Link href="/">
             <a className="ic-back back-nav w-auto pl0 mh3">
               <Image src={leftArrow2} alt="Back to home" />
@@ -18,9 +18,9 @@ const ServicesPage = () => {
           </Link>
         </div>
         <div className="right-side flex flex-column">
-          <div className="flex flex-column flex-1 pa4">
+          <div className="flex flex-column flex-1 pv3 ph4">
             <div className="flex-1 flex flex-column pt6 items-center"></div>
-            <div className="flex items-center justify-between futura-medium ttu">
+            <div className="flex items-center justify-between mb2 futura-medium ttu">
               <a className="ic-email" href="mailto:hello@thegarage.dev">
                 hello@thegarage.dev
               </a>

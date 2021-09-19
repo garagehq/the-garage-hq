@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import leftArrow2 from "../..//public/left-arrow-2.svg";
+import leftArrow2 from "../../public/left-arrow-2.svg";
 
 const WorkPage = () => {
   return (

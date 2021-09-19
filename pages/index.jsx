@@ -19,7 +19,7 @@ const NavLink = ({ children, to }) => {
 
 const NavigationMenu = () => {
   return (
-    <div className="absolute right-1 bottom-1 menu f6 futura-medium mb4">
+    <div className="absolute left-2 bottom-1 menu f6 futura-medium mb4">
       <NavLink to="/work">Our Work</NavLink>
       <NavLink to="/services">Services</NavLink>
       <NavLink to="/about">About us</NavLink>
@@ -30,7 +30,7 @@ const NavigationMenu = () => {
 const MenuButton = ({ showMenu, onClick }) => {
   return (
     <div
-      className="futura-medium pointer ba b--white pv2 tc ttu f6"
+      className="futura-medium pointer pv2 tc ttu f6"
       onClick={onClick}
       style={{ width: "120px" }}
     >
@@ -44,7 +44,7 @@ function HomePage() {
   return (
     <div className="page white source bg-black relative courier flex flex-column items-center justify-center pa5">
       <div className="layout ba b--white bw1 flex flex-row-reverse w-100">
-        <div className="right-side flex flex-column bl bw1">
+        <div className="right-side flex flex-column">
           <div className="pa4">
             <h1 className="f1 futura mt0 mb2">The Garage</h1>
             <h2 className="f6 mv0">
@@ -71,11 +71,11 @@ function HomePage() {
             </a>
           </div>
         </div>
-        <div className="left-side pa4 relative">
+        <div className="left-side pa4 relative br bw1">
           <div className="flex w-100 items-center justify-center">
             <Placeholder />
           </div>
-          <div className="absolute bottom-1 right-1">
+          <div className="absolute bottom-1 left-1 ml2">
             <MenuButton
               showMenu={showMenu}
               onClick={() => setShowMenu(!showMenu)}

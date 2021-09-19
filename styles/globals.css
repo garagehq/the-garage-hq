@@ -89,19 +89,12 @@ li {
   font-family: "Source Code Pro", monospace;
 }
 
-.callout {
-  font-weight: 300;
-  font-family: "FuturaPT";
-  font-size: 34px;
-  line-height: 42px;
-}
-
 .lh-extra-copy {
   line-height: 2;
 }
 
 .right-side {
-  width: 480px;
+  width: 520px;
 }
 
 .left-side {
@@ -234,4 +227,20 @@ canvas {
 
 .nav-link {
   cursor: pointer;
+}
+
+.subheader {
+  text-transform: uppercase;
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  font-weight: bold;
+  font-family: "FuturaPT-Medium";
+}
+
+.callout {
+  font-weight: 300;
+  font-size: 38px;
+  line-height: 1.45;
+  letter-spacing: -1.15px;
 }

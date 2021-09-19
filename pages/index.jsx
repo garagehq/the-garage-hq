@@ -75,7 +75,7 @@ function HomePage() {
           <div className="flex w-100 items-center justify-center">
             <Placeholder />
           </div>
-          <div className="absolute bottom-1 left-1 ml2">
+          <div className="absolute bottom-1 left-1 m">
             <MenuButton
               showMenu={showMenu}
               onClick={() => setShowMenu(!showMenu)}

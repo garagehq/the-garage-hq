@@ -8,11 +8,7 @@ const Header = ({ children }) => {
 };
 
 const Category = ({ children }) => {
-  return (
-    <div className="f5 bb pv3" style={{ maxWidth: "372px" }}>
-      {children}
-    </div>
-  );
+  return <div className="f5 bb pv3">{children}</div>;
 };
 
 const ServicesSection = () => {
@@ -20,31 +16,63 @@ const ServicesSection = () => {
     <div className="mw7 mh3 mb5 flex-1">
       <div className="mb5">
         <Header>Hardware</Header>
-        <Category>Research & Development</Category>
-        <Category>Create Technical Requirements</Category>
-        <Category>3D Modeling & Printing</Category>
-        <Category>Hardware Selection</Category>
+        <div className="flex">
+          <div className="mr3 pr1 w-100">
+            <Category>Research & Development</Category>
+            <Category>Create Technical Requirements</Category>
+            <Category>3D Modeling & Printing</Category>
+            <Category>Hardware Selection</Category>
+          </div>
+          <div
+            className="bl br bb b--dark-gray w-100"
+            style={{ maxWidth: "320px" }}
+          />
+        </div>
       </div>
       <div className="mb5">
         <Header>Software</Header>
-        <Category>Engineering System Design</Category>
-        <Category>Digital Product Design</Category>
-        <Category>Data Relationship Design</Category>
-        <Category>Embedded Engineering</Category>
+        <div className="flex">
+          <div className="mr3 pr1 w-100">
+            <Category>Engineering System Design</Category>
+            <Category>Digital Product Design</Category>
+            <Category>Data Relationship Design</Category>
+            <Category>Embedded Engineering</Category>
+          </div>
+          <div
+            className="bl br bb b--dark-gray w-100"
+            style={{ maxWidth: "320px" }}
+          />
+        </div>
       </div>
       <div className="mb5">
         <Header>Engineering Management</Header>
-        <Category>Process Refinement</Category>
-        <Category>Knowledge Sharing</Category>
-        <Category>Hiring & Training</Category>
-        <Category>Team Building</Category>
+        <div className="flex">
+          <div className="mr3 pr1 w-100">
+            <Category>Process Refinement</Category>
+            <Category>Knowledge Sharing</Category>
+            <Category>Hiring & Training</Category>
+            <Category>Team Building</Category>
+          </div>
+          <div
+            className="bl br bb b--dark-gray w-100"
+            style={{ maxWidth: "320px" }}
+          />
+        </div>
       </div>
       <div className="mb5">
         <Header>Cybersecurity</Header>
-        <Category>Penetration Testing</Category>
-        <Category>Write Technical Requirements</Category>
-        <Category>3D Modeling & Printing</Category>
-        <Category>Hardware Selection</Category>
+        <div className="flex">
+          <div className="mr3 pr1 w-100">
+            <Category>Penetration Testing</Category>
+            <Category>Write Technical Requirements</Category>
+            <Category>3D Modeling & Printing</Category>
+            <Category>Hardware Selection</Category>
+          </div>
+          <div
+            className="bl br bb b--dark-gray w-100"
+            style={{ maxWidth: "320px" }}
+          />
+        </div>
       </div>
     </div>
   );
@@ -76,7 +104,7 @@ const ServicesPage = () => {
         </div>
         <div className="right-side flex flex-column">
           <div className="flex flex-column flex-1 pv3 ph4">
-            <div className="flex-1 flex flex-column pt6 items-center">
+            <div className="flex-1 flex flex-column pt6 items-center pr4">
               <Image src={officePhoto} alt="Office" />
             </div>
             <div className="flex items-center justify-between mb2 futura-medium ttu">

@@ -7,8 +7,8 @@ const AboutSection = () => {
   return (
     <div className="mw7 mh3 mb5 flex-1">
       <p className="mt3 flex-auto">
-        The Garage is a boutique engineering shop created by Cyril Engmann and
-        Niko Lazaris based in Brooklyn.
+        The Garage is a boutique engineering shop created by Niko Lazaris and
+        Cyril Engmann based in Brooklyn.
       </p>
       <p className="mt3 flex-auto">
         We partner with companies that we are excited about pushing forward
@@ -16,6 +16,33 @@ const AboutSection = () => {
         physical. Our team brings the full stack experience to every project
         with years of experience in software & hardware products.
       </p>
+    </div>
+  );
+};
+
+const PhotoSection = () => {
+  return (
+    <div className="mw7 mh3 mb5 flex-1">
+      <div className="flex justify-between">
+        <div>
+          <div
+            className="ba w-100 mr2"
+            style={{ width: "360px", height: "360px" }}
+          />
+          <div className="futura-medium pv2 f6 ttu">
+            Niko Lazaris － Partner
+          </div>
+        </div>
+        <div>
+          <div
+            className="ba w-100 m"
+            style={{ width: "360px", height: "360px" }}
+          />
+          <div className="futura-medium pv2 f6 ttu">
+            Cyril Engmann － Partner
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
@@ -28,6 +55,7 @@ const AboutPage = () => {
           <h1 className="futura mt3 mb3 mh3">About Us</h1>
           <div className="mw4 mb3 bb bw1 b--white mh3" />
           <AboutSection />
+          <PhotoSection />
           <Link href="/">
             <a className="ic-back back-nav w-auto pl0 pv3 mb2 mh3">
               <Image src={leftArrow2} alt="Back to home" />

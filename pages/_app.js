@@ -1,8 +1,8 @@
-import '../styles/globals.css'
-import 'tachyons'
+import "../styles/globals.css";
+import "tachyons";
 
 function MyApp({ Component, pageProps }) {
-  return <Component {...pageProps} />
+  return <Component {...pageProps} />;
 }
 
-export default MyApp
+export default MyApp;

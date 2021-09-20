@@ -42,7 +42,7 @@ const TitleNav = ({ item }) => {
   return (
     <div className="f6 flex items-center justify-center i">
       {item.name && (
-        <Link href={`/work/${item.id}`}>
+        <Link href={`/projects/${item.id}`}>
           <a className="title-nav flex items-center pa3">
             <div className="mr2">{item.name}</div>
             <div style={{ width: "18px" }}>

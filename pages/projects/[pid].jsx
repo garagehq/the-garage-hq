@@ -16,7 +16,7 @@ const ProjectPage = ({ projects }) => {
   const project = projects.find((p) => p.id === pid);
   const [showGalleryModal, setShowGalleryModal] = useState();
 
-  const nextPage = (nextProject) => router.push(`/work/${nextProject.id}`);
+  const nextPage = (nextProject) => router.push(`/projects/${nextProject.id}`);
 
   return (
     <div className="page white source bg-black relative courier flex flex-column items-center justify-center pa5">
@@ -56,7 +56,7 @@ const ProjectPage = ({ projects }) => {
                 ))}
             </div>
           </div>
-          <Link href="/work">
+          <Link href="/projects">
             <a className="ic-back back-nav w-auto pl0 pv3 mb2 mh3">
               <Image src={leftArrow2} alt="Back to home" />
               <span className="pl1 ml1 futura-medium ttu">Back</span>

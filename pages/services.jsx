@@ -15,13 +15,14 @@ const ServicesSection = () => {
   return (
     <div className="mw7 mh3 mb5 flex-1">
       <div className="mb5">
-        <Header>Hardware</Header>
+        <Header>Hardware Development</Header>
         <div className="flex">
           <div className="mr3 pr1 w-100">
             <Category>Research & Development</Category>
             <Category>Create Technical Requirements</Category>
             <Category>3D Modeling & Printing</Category>
             <Category>Hardware Selection</Category>
+            <Category>Embedded Engineering</Category>
           </div>
           <div
             className="bl br bb b--near-black w-100"
@@ -30,13 +31,14 @@ const ServicesSection = () => {
         </div>
       </div>
       <div className="mb5">
-        <Header>Software</Header>
+        <Header>Software Development</Header>
         <div className="flex">
           <div className="mr3 pr1 w-100">
-            <Category>Engineering System Design</Category>
-            <Category>Digital Product Design</Category>
-            <Category>Data Relationship Design</Category>
-            <Category>Embedded Engineering</Category>
+            <Category>Frontend & Backend Development</Category>
+            <Category>Custom Architecture Solutions</Category>
+            <Category>Services Management</Category>
+            <Category>JavaScript / Node / React</Category>
+            <Category>User Testing & Support</Category>
           </div>
           <div
             className="bl br bb b--near-black w-100"
@@ -52,21 +54,6 @@ const ServicesSection = () => {
             <Category>Knowledge Sharing</Category>
             <Category>Hiring & Training</Category>
             <Category>Team Building</Category>
-          </div>
-          <div
-            className="bl br bb b--near-black w-100"
-            style={{ maxWidth: "320px" }}
-          />
-        </div>
-      </div>
-      <div className="mb5">
-        <Header>Cybersecurity</Header>
-        <div className="flex">
-          <div className="mr3 pr1 w-100">
-            <Category>Penetration Testing</Category>
-            <Category>Write Technical Requirements</Category>
-            <Category>3D Modeling & Printing</Category>
-            <Category>Hardware Selection</Category>
           </div>
           <div
             className="bl br bb b--near-black w-100"

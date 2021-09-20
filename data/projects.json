@@ -45,17 +45,5 @@
       "Generic USB WiFI dongle",
       "1TB SSD Hard Drive"
     ]
-  },
-  {
-    "id": "office-wifi",
-    "src": "",
-    "name": "Office WiFi Access Point",
-    "description": "Utilized a Raspberry Pi 4B and a [generic USB WiFI dongle](https://www.amazon.com/gp/product/B093FT3H7L/ref=ppx_yo_dt_b_search_asin_title?ie=UTF8&psc=1) to create a bridged internet connection from our utility company. With the bridged internet connection we are able to create our own private WiFi AP inside our Studio Office. Still needs to add a captive portal crasher, for consistent access. Added a 1TB SSD Hard Drive and utilized [Samba](https://www.samba.org/) to network that drive. Now anyone on our private internet can access the public drive, where we can share resources like books and software",
-    "scan": "/scans/sterling.glb",
-    "parts": [
-      "Raspberry Pi 4B",
-      "Generic USB WiFI dongle",
-      "1TB SSD Hard Drive"
-    ]
   }
 ]

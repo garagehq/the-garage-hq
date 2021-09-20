@@ -5,7 +5,7 @@ import projects from "../../data/projects.json";
 
 const Project = ({ project }) => {
   return (
-    <Link href={`/work/${project.id}`}>
+    <Link href={`/projects/${project.id}`}>
       <a className="db futura-medium f3 pv4 ttu bb">{project.name}</a>
     </Link>
   );
@@ -16,7 +16,7 @@ const WorkPage = ({ projects }) => {
     <div className="page white source bg-black relative courier flex flex-column items-center justify-center pa5">
       <div className="layout ba b--white bw1 flex w-100">
         <div className="left-side flex flex-column pa4 pb0">
-          <h1 className="futura mt3 mb3 mh3">Work</h1>
+          <h1 className="futura mt3 mb3 mh3">Projects</h1>
           <div className="mw4 mb3 bb bw1 b--white mh3" />
           <div className="flex-1 mw7 mh3 mt5">
             {projects.map((project, index) => (

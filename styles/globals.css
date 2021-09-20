@@ -46,6 +46,16 @@ a {
   color: white;
 }
 
+p a {
+  border-bottom: 1px solid white;
+  transition: all 0.1s ease-in-out;
+}
+
+p a:hover {
+  opacity: 0.85;
+  border-bottom: 1px solid black;
+}
+
 canvas {
   display: block;
   width: 810px;

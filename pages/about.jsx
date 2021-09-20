@@ -24,21 +24,21 @@ const PhotoSection = () => {
   return (
     <div className="mw7 mh3 mb5 flex-1">
       <div className="flex justify-between">
-        <div>
+        <div className="mr2">
           <div
-            className="ba w-100 mr2"
+            className="ba b--near-black w-100"
             style={{ width: "360px", height: "360px" }}
           />
-          <div className="futura-medium pv2 f6 ttu">
+          <div className="futura-medium pv2 mt2 f6 ttu">
             Niko Lazaris － Partner
           </div>
         </div>
-        <div>
+        <div className="ml2">
           <div
-            className="ba w-100 m"
+            className="ba b--near-black w-100"
             style={{ width: "360px", height: "360px" }}
           />
-          <div className="futura-medium pv2 f6 ttu">
+          <div className="futura-medium pv2 mt2 f6 ttu">
             Cyril Engmann － Partner
           </div>
         </div>

@@ -24,7 +24,7 @@ const ServicesSection = () => {
             <Category>Hardware Selection</Category>
           </div>
           <div
-            className="bl br bb b--dark-gray w-100"
+            className="bl br bb b--near-black w-100"
             style={{ maxWidth: "320px" }}
           />
         </div>
@@ -39,7 +39,7 @@ const ServicesSection = () => {
             <Category>Embedded Engineering</Category>
           </div>
           <div
-            className="bl br bb b--dark-gray w-100"
+            className="bl br bb b--near-black w-100"
             style={{ maxWidth: "320px" }}
           />
         </div>
@@ -54,7 +54,7 @@ const ServicesSection = () => {
             <Category>Team Building</Category>
           </div>
           <div
-            className="bl br bb b--dark-gray w-100"
+            className="bl br bb b--near-black w-100"
             style={{ maxWidth: "320px" }}
           />
         </div>
@@ -69,7 +69,7 @@ const ServicesSection = () => {
             <Category>Hardware Selection</Category>
           </div>
           <div
-            className="bl br bb b--dark-gray w-100"
+            className="bl br bb b--near-black w-100"
             style={{ maxWidth: "320px" }}
           />
         </div>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import leftArrow2 from "../../public/left-arrow-2.svg";
 import projects from "../../data/projects.json";
+import NavigationMenu from "../../components/NavigationMenu";
 
 const Project = ({ project }) => {
   return (
@@ -13,7 +14,8 @@ const Project = ({ project }) => {
 
 const WorkPage = ({ projects }) => {
   return (
-    <div className="page white source bg-black relative courier flex flex-column items-center justify-center pa5">
+    <div className="page white flex source bg-black relative courier pa5">
+      <NavigationMenu />
       <div className="layout ba b--white bw1 flex w-100">
         <div className="left-side flex flex-column pa4 pb0">
           <h1 className="futura mt3 mb3 mh3">Projects</h1>

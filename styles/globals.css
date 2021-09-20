@@ -116,6 +116,14 @@ li {
   flex: 1;
 }
 
+.navigation-menu {
+  writing-mode: vertical-lr;
+}
+
+.nav-link {
+  transform: rotate(180deg);
+}
+
 .object-fit {
   object-fit: cover;
 }

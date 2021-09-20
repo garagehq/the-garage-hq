@@ -7,6 +7,7 @@ import ReactMarkdown from "react-markdown";
 import Carousel from "../../sections/Carousel";
 import leftArrow2 from "../../public/left-arrow-2.svg";
 import projects from "../../data/projects.json";
+import NavigationMenu from "../../components/NavigationMenu";
 
 import GalleryModal from "../../sections/GalleryModal";
 
@@ -19,7 +20,7 @@ const ProjectPage = ({ projects }) => {
   const nextPage = (nextProject) => router.push(`/projects/${nextProject.id}`);
 
   return (
-    <div className="page white source bg-black relative courier flex flex-column items-center justify-center pa5">
+    <div className="page white source bg-black relative courier flex pa5">
       {showGalleryModal !== undefined && project.images && (
         <GalleryModal
           images={project.images}
@@ -27,6 +28,7 @@ const ProjectPage = ({ projects }) => {
           onClose={() => setShowGalleryModal(undefined)}
         />
       )}
+      <NavigationMenu />
       <div className="layout ba b--white bw1 flex w-100">
         <div className="left-side flex flex-column pa4 pb0 br bw1">
           <h1 className="futura mt3 mb3 mh3">{project.name}</h1>

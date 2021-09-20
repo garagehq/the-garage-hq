@@ -2,10 +2,11 @@ import Link from "next/link";
 import Image from "next/image";
 import leftArrow2 from "../public/left-arrow-2.svg";
 import buildingPhoto from "../public/photos/building.png";
+import NavigationMenu from "../components/NavigationMenu";
 
 const AboutSection = () => {
   return (
-    <div className="mw7 mh3 mb5 flex-1">
+    <div className="mw7 mh3 mb5">
       <p className="mt3 flex-auto">
         The Garage is a boutique engineering shop created by Niko Lazaris and
         Cyril Engmann based in Brooklyn.
@@ -26,7 +27,7 @@ const PhotoSection = () => {
       <div className="flex justify-between">
         <div className="mr2">
           <div
-            className="ba b--near-black w-100"
+            className="ba b--silver w-100"
             style={{ width: "360px", height: "360px" }}
           />
           <div className="futura-medium pv2 mt2 f6 ttu">
@@ -35,7 +36,7 @@ const PhotoSection = () => {
         </div>
         <div className="ml2">
           <div
-            className="ba b--near-black w-100"
+            className="ba b--silver w-100"
             style={{ width: "360px", height: "360px" }}
           />
           <div className="futura-medium pv2 mt2 f6 ttu">
@@ -49,7 +50,8 @@ const PhotoSection = () => {
 
 const AboutPage = () => {
   return (
-    <div className="page white source bg-black relative courier flex flex-column items-center justify-center pa5">
+    <div className="page white source bg-black relative courier flex pa5">
+      <NavigationMenu />
       <div className="layout ba b--white bw1 flex w-100">
         <div className="left-side flex flex-column pa4 pb0">
           <h1 className="futura mt3 mb3 mh3">About Us</h1>

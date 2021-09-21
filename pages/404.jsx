@@ -3,6 +3,7 @@ import Image from "next/image";
 import leftArrow2 from "../public/left-arrow-2.svg";
 import NavigationMenu from "../components/NavigationMenu";
 import lampPhoto from "../public/photos/lamp.jpg";
+import ContactFooter from "../components/ContactFooter";
 
 const NotFound = () => {
   return (
@@ -31,16 +32,9 @@ const NotFound = () => {
           </Link>
         </div>
         <div className="right-side flex flex-column">
-          <div className="flex flex-column flex-1 pv3 ph4">
-            <div className="flex-1 flex flex-column pt6 items-center"></div>
-            <div className="flex items-center mb2 justify-between futura-medium ttu">
-              <a className="ic-email" href="mailto:hello@thegarage.dev">
-                hello@thegarage.dev
-              </a>
-              <a className="ic-phone" href="tel:+16072845348">
-                +1-607-BUILD-IT
-              </a>
-            </div>
+          <div className="flex flex-column flex-1 ph4">
+            <div className="flex-1 flex flex-column pt6 items-center pv3"></div>
+            <ContactFooter />
           </div>
         </div>
       </div>

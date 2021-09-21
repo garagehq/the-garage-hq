@@ -7,7 +7,7 @@ const NavLink = ({ children, to }) => {
     <div
       onClick={() => router.push(to)}
       className={cx(
-        "nav-link futura-medium bg-black light-silver f6 ba b--light-silver ttu pv3 ph2 tc",
+        "nav-link futura-medium bg-black light-silver f6 ba b--light-silver ttu pv3 ph1 tc",
         {
           "b--white white z-1": router.pathname.startsWith(to),
         }
@@ -20,7 +20,7 @@ const NavLink = ({ children, to }) => {
 
 const NavigationMenu = () => {
   return (
-    <div className="navigation-menu flex" style={{ marginLeft: "-34px" }}>
+    <div className="navigation-menu flex mt2" style={{ marginLeft: "-34px" }}>
       <NavLink to="/projects" active>
         Projects
       </NavLink>

@@ -10,6 +10,7 @@ import projects from "../../data/projects.json";
 import NavigationMenu from "../../components/NavigationMenu";
 
 import GalleryModal from "../../sections/GalleryModal";
+import ContactFooter from "../../components/ContactFooter";
 
 const ProjectPage = ({ projects }) => {
   const router = useRouter();
@@ -93,14 +94,7 @@ const ProjectPage = ({ projects }) => {
                 </>
               )}
             </div>
-            <div className="flex f6 futura-medium mb2 items-center justify-between ttu">
-              <a className="ic-email pv3 ph4" href="mailto:hello@thegarage.dev">
-                hello@thegarage.dev
-              </a>
-              <a className="ic-phone pv3 ph4" href="tel:+16072845348">
-                +1-607-BUILD-IT
-              </a>
-            </div>
+            <ContactFooter />
           </div>
         </div>
       </div>

@@ -3,6 +3,7 @@ import Image from "next/image";
 import leftArrow2 from "../public/left-arrow-2.svg";
 import buildingPhoto from "../public/photos/building.png";
 import NavigationMenu from "../components/NavigationMenu";
+import ContactFooter from "../components/ContactFooter";
 
 const AboutSection = () => {
   return (
@@ -66,8 +67,8 @@ const AboutPage = () => {
           </Link>
         </div>
         <div className="right-side flex flex-column">
-          <div className="flex flex-column flex-1 pv3 ph4">
-            <div className="flex-1 flex flex-column pt5 mt3 items-center">
+          <div className="flex flex-column flex-1 ph4">
+            <div className="flex-1 flex flex-column pt5 mt3 items-center pv3">
               <Image
                 src={buildingPhoto}
                 alt="Building"
@@ -75,14 +76,7 @@ const AboutPage = () => {
                 height="280px"
               />
             </div>
-            <div className="flex items-center mb2 justify-between futura-medium ttu">
-              <a className="ic-email" href="mailto:hello@thegarage.dev">
-                hello@thegarage.dev
-              </a>
-              <a className="ic-phone" href="tel:+16072845348">
-                +1-607-BUILD-IT
-              </a>
-            </div>
+            <ContactFooter />
           </div>
         </div>
       </div>

@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Head from "next/head";
 
 import Placeholder from "../components/Placeholder";
 import NavigationMenu from "../components/NavigationMenu";
+import ContactFooter from "../components/ContactFooter";
 
 function HomePage() {
   return (
@@ -33,18 +33,13 @@ function HomePage() {
                   The Garage is an engineering studio located in the heart of
                   Brooklyn. We are a group of tinkerers building custom
                   solutions and creative applications - digital or physical. We
-                  specialize in custom electronics and software products.
+                  specialize in custom electronics and production-ready software
+                  products. Drop us a line to work together. We don&apos;t bite
+                  :)
                 </p>
               </div>
             </div>
-            <div className="flex futura-medium items-center justify-between mb2 ttu">
-              <a className="ic-email pv3 ph4" href="mailto:hello@thegarage.dev">
-                hello@thegarage.dev
-              </a>
-              <a className="ic-phone flex f6 pv3 ph4" href="tel:+16072845348">
-                +1-607-BUILD-IT
-              </a>
-            </div>
+            <ContactFooter />
           </div>
           <div className="left-side pa4 relative br bw1">
             <div className="flex w-100 items-center justify-center">

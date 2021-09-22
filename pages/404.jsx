@@ -16,7 +16,7 @@ const NotFound = () => {
             <div className="futura-medium ttu f2 mv2">
               You found an empty room.
             </div>
-            <div className="mt1 f6 mb4">
+            <div className="mt1 f6 mb4 pb3">
               This is where we keep some random stuff.
             </div>
             <div style={{ width: "260px" }}>
@@ -27,7 +27,7 @@ const NotFound = () => {
           <Link href="/">
             <a className="ic-back back-nav w-auto pl0 pv3 mb2 mh3">
               <Image src={leftArrow2} alt="Back to home" />
-              <span className="pl1 ml1 futura-medium ttu">Back Home</span>
+              <span className="pl1 ml1 futura-medium ttu">Take Me Home</span>
             </a>
           </Link>
         </div>

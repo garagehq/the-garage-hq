@@ -21,7 +21,7 @@ const ServicesSection = () => {
         <div className="flex">
           <div className="mr3 pr1 w-100">
             <Category>Research & Development</Category>
-            <Category>Create Technical Requirements</Category>
+            <Category>Draft Requirements</Category>
             <Category>3D Modeling & Printing</Category>
             <Category>Hardware Selection</Category>
             <Category>Embedded Engineering</Category>
@@ -94,7 +94,7 @@ const ServicesPage = () => {
         </div>
         <div className="right-side flex flex-column">
           <div className="flex flex-column flex-1">
-            <div className="flex-1 flex flex-column pt6 items-center pr4 ph4">
+            <div className="flex-1 flex flex-column pt6 items-center pr6">
               <Image src={officePhoto} alt="Office" />
             </div>
             <ContactFooter />

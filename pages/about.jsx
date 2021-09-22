@@ -2,6 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 import leftArrow2 from "../public/left-arrow-2.svg";
 import buildingPhoto from "../public/photos/building.png";
+import cyrilPhoto from "../public/photos/cyril.jpg";
+import nikoPhoto from "../public/photos/niko.jpg";
 import NavigationMenu from "../components/NavigationMenu";
 import ContactFooter from "../components/ContactFooter";
 
@@ -27,19 +29,17 @@ const PhotoSection = () => {
     <div className="mw7 mh3 mb5 flex-1">
       <div className="flex justify-between">
         <div className="mr2">
-          <div
-            className="ba b--silver w-100"
-            style={{ width: "360px", height: "360px" }}
-          />
+          <div style={{ width: "360px", height: "360px" }}>
+            <Image src={nikoPhoto} alt="Niko Lazaris" />
+          </div>
           <div className="futura-medium pv2 mt2 f6 ttu">
             Niko Lazaris － Partner
           </div>
         </div>
         <div className="ml2">
-          <div
-            className="ba b--silver w-100"
-            style={{ width: "360px", height: "360px" }}
-          />
+          <div style={{ width: "360px", height: "360px" }}>
+            <Image src={cyrilPhoto} alt="Cyril Engmann" />
+          </div>
           <div className="futura-medium pv2 mt2 f6 ttu">
             Cyril Engmann － Partner
           </div>
@@ -68,7 +68,7 @@ const AboutPage = () => {
         </div>
         <div className="right-side flex flex-column">
           <div className="flex flex-column flex-1 ph4">
-            <div className="flex-1 flex flex-column pt5 mt3 items-center pv3">
+            <div className="flex-1 flex flex-column items-center pt6 mt3 pb3 mr4">
               <Image
                 src={buildingPhoto}
                 alt="Building"

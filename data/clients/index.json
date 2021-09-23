@@ -1,0 +1,14 @@
+[
+  {
+    "slug": "ungc",
+    "name": "United Nations Global Compact",
+    "scan": "/scans/sterling.glb",
+    "meta": {}
+  },
+  {
+    "slug": "badaboom",
+    "name": "Badaboom",
+    "scan": "/scans/plant.glb",
+    "meta": {}
+  }
+]

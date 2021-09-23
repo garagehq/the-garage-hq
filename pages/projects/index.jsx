@@ -13,7 +13,7 @@ const Project = ({ project }) => {
   );
 };
 
-const WorkPage = ({ projects }) => {
+const ProjectPage = ({ projects }) => {
   return (
     <div className="page white flex source bg-black relative courier pa5">
       <NavigationMenu />
@@ -42,6 +42,6 @@ const WorkPage = ({ projects }) => {
   );
 };
 
-WorkPage.getInitialProps = () => ({ projects: projects });
+ProjectPage.getInitialProps = () => ({ projects: projects });
 
-export default WorkPage;
+export default ProjectPage;

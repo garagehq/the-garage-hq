@@ -1,21 +1,18 @@
 import { useState } from "react";
-import { useRouter } from "next/router";
 import Link from "next/link";
 import Image from "next/image";
-import ReactMarkdown from "react-markdown";
 
-import Carousel from "../../sections/Carousel";
+import Carousel from "../sections/Carousel";
 import leftArrow2 from "../../public/left-arrow-2.svg";
 import projects from "../../data/projects.json";
-import NavigationMenu from "../../components/NavigationMenu";
+import NavigationMenu from "../NavigationMenu";
+import MarkdownRenderer from "../MarkdownRenderer";
 
-import GalleryModal from "../../sections/GalleryModal";
-import ContactFooter from "../../components/ContactFooter";
+import GalleryModal from "../sections/GalleryModal";
+import ContactFooter from "../ContactFooter";
+import NotFound from "../../pages/404";
 
-const ProjectPage = ({ projects }) => {
-  const router = useRouter();
-  const { pid } = router.query;
-  const project = projects.find((p) => p.id === pid);
+const ProjectPage = ({ project, children }) => {
   const [showGalleryModal, setShowGalleryModal] = useState();
 
   const nextPage = (nextProject) => router.push(`/projects/${nextProject.id}`);
@@ -32,13 +29,11 @@ const ProjectPage = ({ projects }) => {
       <NavigationMenu />
       <div className="layout ba b--white bw1 flex w-100">
         <div className="left-side flex flex-column pa4 pb0 br bw1">
-          <h1 className="futura mt3 mb3 mh3">{project.name}</h1>
+          <h1 className="futura mt3 mb3 mh3">{project?.name}</h1>
           <div className="mw4 mb3 bb bw1 b--white mh3" />
           <div className="flex flex-1 mh3">
             <div className="mw7 pr4 flex-1">
-              <p className="mt3 flex-auto">
-                <ReactMarkdown>{project.description}</ReactMarkdown>
-              </p>
+              <MarkdownRenderer ast={children} />
             </div>
             <div className="ml-auto mt3" style={{ width: "80px" }}>
               {project?.images?.length > 0 &&
@@ -78,21 +73,14 @@ const ProjectPage = ({ projects }) => {
           </div>
           <div className="flex flex-column flex-1">
             <div className="flex-1 pa4">
-              {project?.parts?.length > 0 && (
-                <>
-                  <h2 className="futura f3 mt0 mb2">Parts</h2>
-                  <div className="mw4 bb bw1 b--white" />
-                  <p className="mt3 flex-auto">
-                    Here are the parts and pieces. Everything you would need to
-                    build this device:
-                  </p>
-                  <ul className="ph3">
-                    {project.parts.map((part) => (
-                      <li key={part}>{part}</li>
-                    ))}
-                  </ul>
-                </>
-              )}
+              <h2 className="futura-medium f3 mt3 mb3 ttu">
+                Want to see more?
+              </h2>
+              <div className="mw4 mb3 bb bw1 b--white" />
+              <div className="lh-copy mt2">
+                Don&apos;t be a stranger. Reach out to hear more about our work.
+              </div>
+              <button className="btn-primary mt4">Get in touch</button>
             </div>
             <ContactFooter />
           </div>
@@ -101,7 +89,5 @@ const ProjectPage = ({ projects }) => {
     </div>
   );
 };
-
-ProjectPage.getInitialProps = () => ({ projects: projects });
 
 export default ProjectPage;

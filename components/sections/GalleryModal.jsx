@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import Overlay from "../components/Overlay";
+import Overlay from "../Overlay";
 
-import closeIcon from "../public/close.svg";
+import closeIcon from "../../public/close.svg";
 
 const GalleryModal = ({ images, selected, onClose }) => {
   const [step, setStep] = useState(selected);

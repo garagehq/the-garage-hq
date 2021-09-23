@@ -3,10 +3,10 @@ import Image from "next/image";
 import { Canvas, useFrame, useLoader } from "@react-three/fiber";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
 
-import placeholder from "../public/placeholder.svg";
+import placeholder from "../../public/placeholder.svg";
 
-import Overlay from "../components/Overlay";
-import Box from "../components/Box";
+import Overlay from "../Overlay";
+import Box from "../Box";
 
 function AsyncResource(props) {
   const ref = useRef();

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import leftArrow2 from "../../public/left-arrow-2.svg";
-import projects from "../../data/projects.json";
+import projects from "../../data/projects/index.json";
 import NavigationMenu from "../../components/NavigationMenu";
 import ContactFooter from "../../components/ContactFooter";
 

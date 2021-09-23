@@ -3,12 +3,22 @@
     "slug": "ungc",
     "name": "United Nations Global Compact",
     "scan": "/scans/sterling.glb",
-    "meta": {}
+    "meta": {
+      "title": "United Nations Global Compact - The Garage",
+      "description": "We built the UNGC team a Ruby icrosite and head-less CMS system for their Goal 16 initiative.",
+      "url": "https://thegarage.dev/work/ungc",
+      "image": "https://thegarage.dev/social.jpg"
+    }
   },
   {
     "slug": "badaboom",
     "name": "Badaboom",
     "scan": "/scans/plant.glb",
-    "meta": {}
+    "meta": {
+      "title": "Badaboom - The Garage",
+      "description": "The Garage embedded with Badaboom's engineering team to quickly launch new features on their platform",
+      "url": "https://thegarage.dev/work/badaboom",
+      "image": "https://thegarage.dev/social.jpg"
+    }
   }
 ]

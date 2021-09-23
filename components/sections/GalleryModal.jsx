@@ -40,8 +40,6 @@ const GalleryModal = ({ images, selected, onClose }) => {
     };
   });
 
-  console.log("currentPhoto", currentPhoto);
-
   return (
     <div className="gallery absolute absolute--fill bg-black pv5 z-2">
       <div className="relative flex flex-column" style={{ height: "100%" }}>

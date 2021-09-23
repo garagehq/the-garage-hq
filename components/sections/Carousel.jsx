@@ -68,19 +68,20 @@ function Carousel({ selected, projects, nextPage }) {
   return (
     <>
       <div className="flex w-100 items-center justify-center">
-        <Canvas>
-          <ambientLight />
-          <pointLight position={[10, 10, 10]} />
-          <Suspense fallback={<Box position={[0, 0, 0]} />}>
-            <AsyncResource
-              url={projects[step].scan}
-              position={[0, 0, 0]}
-              rotation-y={1.2}
-              k
-              scale={3}
-            />
-          </Suspense>
-        </Canvas>
+        {false && (
+          <Canvas>
+            <ambientLight />
+            <pointLight position={[10, 10, 10]} />
+            <Suspense fallback={<Box position={[0, 0, 0]} />}>
+              <AsyncResource
+                url={projects[step].scan}
+                position={[0, 0, 0]}
+                rotation-y={1.2}
+                scale={3}
+              />
+            </Suspense>
+          </Canvas>
+        )}
       </div>
     </>
   );

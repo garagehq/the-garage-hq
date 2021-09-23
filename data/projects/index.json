@@ -3,19 +3,34 @@
     "slug": "poseidon",
     "name": "Poseidon the Warwalker",
     "scan": "/scans/sterling.glb",
-    "meta": {}
+    "meta": {
+      "title": "Poseidon the Warwalker - The Garage",
+      "description": "The Garage built an affordable warwalking device that intercepts radio signals around us.",
+      "url": "https://thegarage.dev/projects/poseidon",
+      "image": "https://thegarage.dev/social.jpg"
+    }
   },
   {
     "slug": "office-wifi",
-    "name": "Office WiFi Access Point",
+    "name": "Free Internet Router",
     "scan": "/scans/plant.glb",
-    "meta": {}
+    "meta": {
+      "title": "Free Internet Router - The Garage",
+      "description": "We hacked our internet router - legally - to get unlimited WiFi in our studio.",
+      "url": "https://thegarage.dev/projects/office-wifi",
+      "image": "https://thegarage.dev/social.jpg"
+    }
   },
   {
-    "slug": "pi-camera",
-    "name": "DIY Pi Camera",
+    "slug": "diy-camera",
+    "name": "Build-It-Yourself Camera",
     "scan": "/scans/sterling.glb",
-    "meta": {},
+    "meta": {
+      "title": "Build-It-Yourself Camera - The Garage",
+      "description": "We built an affordable, modular DSLM camera with customizable grips and swappable lenses.",
+      "url": "https://thegarage.dev/projects/diy-camera",
+      "image": "https://thegarage.dev/social.jpg"
+    },
     "images": [
       "/photos/camera-1.png",
       "/photos/camera-2.jpeg",

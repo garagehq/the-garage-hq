@@ -10,12 +10,12 @@ import MarkdownRenderer from "../MarkdownRenderer";
 
 import GalleryModal from "../sections/GalleryModal";
 import ContactFooter from "../ContactFooter";
-import NotFound from "../../pages/404";
 
 const ProjectPage = ({ project, children }) => {
   const [showGalleryModal, setShowGalleryModal] = useState();
 
-  const nextPage = (nextProject) => router.push(`/projects/${nextProject.id}`);
+  const nextPage = (nextProject) =>
+    router.push(`/projects/${nextProject.slug}`);
 
   return (
     <div className="page white source bg-black relative courier flex pa5">

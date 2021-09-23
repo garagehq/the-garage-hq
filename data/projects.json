@@ -1,17 +1,26 @@
 [
   {
-    "id": "poseidon",
+    "slug": "poseidon",
     "name": "Poseidon the Warwalker",
-    "scan": "/scans/sterling.glb"
+    "scan": "/scans/sterling.glb",
+    "meta": {}
   },
   {
-    "id": "office-wifi",
+    "slug": "office-wifi",
     "name": "Office WiFi Access Point",
-    "scan": "/scans/plant.glb"
+    "scan": "/scans/plant.glb",
+    "meta": {}
   },
   {
-    "id": "pi-camera",
+    "slug": "pi-camera",
     "name": "DIY Pi Camera",
-    "scan": "/scans/sterling.glb"
+    "scan": "/scans/sterling.glb",
+    "meta": {},
+    "images": [
+      "/photos/camera-1.png",
+      "/photos/camera-2.jpeg",
+      "/photos/camera-3.jpeg",
+      "/photos/camera-4.jpeg"
+    ]
   }
 ]

@@ -7,7 +7,7 @@ import ContactFooter from "../../components/ContactFooter";
 
 const Project = ({ project }) => {
   return (
-    <Link href={`/projects/${project.id}`}>
+    <Link href={`/projects/${project.slug}`}>
       <a className="db futura-medium f3 pv4 ttu bb">{project.name}</a>
     </Link>
   );

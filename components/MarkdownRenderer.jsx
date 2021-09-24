@@ -6,7 +6,7 @@ const getComponent = (node) => {
       return ({ children }) => <>{children}</>;
 
     case "paragraph":
-      return ({ children }) => <p>{children}</p>;
+      return ({ children }) => <p className="lh-paragraph">{children}</p>;
 
     case "emphasis":
       return ({ children }) => <em>{children}</em>;
@@ -14,16 +14,15 @@ const getComponent = (node) => {
     case "heading":
       return ({ children, depth = 2 }) => {
         const Heading = `h${depth}`;
-        return <Heading>{children}</Heading>;
+        return (
+          <Heading className="f6 mt4 futura-medium ttu">{children}</Heading>
+        );
       };
 
     case "text":
       return ({ value }) => <>{value}</>;
 
-    /* Handle all types here … */
-
     default:
-      console.log("Unhandled node type", node);
       return ({ children }) => <>{children}</>;
   }
 };

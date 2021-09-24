@@ -6,7 +6,7 @@ There is a process called warwalking that requires an expensive device that you 
 
 We built one for cheaper.
 
-#### The Problem
+### The Problem
 
 We have worked with many different radio frequency reading equipment over the years including LoRa, Wi-FI, 3G, 4G, and 5G. A common problem we’ve seen in this domain is that many tools to inspect these invisible radio frequencies are expensive and inaccessible to a typical consumer.
 

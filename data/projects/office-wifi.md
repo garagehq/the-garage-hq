@@ -4,7 +4,7 @@ When we landed in our new offices, we had a problem. We didn’t have access to 
 
 One of the local Service Providers here in Brooklyn does a pretty shady thing and reuses their rented routers to rebroadcast a second network for other paying customers to use. They offer this as another perk and are essentially double-timing their paying customers. But if you are a paying customer, you can access the Internet through this mesh network of routers.
 
-#### The Problem
+### The Problem
 
 Cyril is a paying Internet customer at home so he could just bring us his WiFi login to use in our office right? (Thank you, Cyril)
 

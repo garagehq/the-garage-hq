@@ -96,6 +96,10 @@ li {
   font-family: var(--font-mono), monospace;
 }
 
+.lh-paragraph {
+  line-height: 1.75;
+}
+
 .lh-extra-copy {
   line-height: 2;
 }

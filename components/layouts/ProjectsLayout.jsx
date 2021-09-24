@@ -45,7 +45,7 @@ const ProjectPage = ({ meta, project, children }) => {
         )}
         <div className="flex w-100">
           <NavigationMenu />
-          <div className="layout ba b--white bw1 flex w-100">
+          <div className="layout flex flex-column flex-row-l ba b--white bw1 flex w-100">
             <div className="left-side flex flex-column pa4 pb0 br bw1">
               <h1 className="futura mt3 mb3 mh3">{project?.name}</h1>
               <div className="mw4 mb3 bb bw1 b--white mh3" />

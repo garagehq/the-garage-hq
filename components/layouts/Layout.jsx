@@ -7,7 +7,9 @@ const Layout = ({ meta, children }) => {
       <Meta meta={meta} />
       <div className="flex w-100">
         <NavigationMenu />
-        <div className="layout ba b--white bw1 flex w-100">{children}</div>
+        <div className="layout flex flex-column flex-row-l ba b--white bw1 flex w-100">
+          {children}
+        </div>
       </div>
     </div>
   );

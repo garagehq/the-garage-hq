@@ -26,9 +26,9 @@ const AboutSection = () => {
 
 const PhotoSection = () => {
   return (
-    <div className="mw7 mh3 mb4 flex-1">
-      <div className="flex">
-        <div className="mr3">
+    <div className="mw7 mh3 flex-1">
+      <div className="flex flex-column flex-row-l">
+        <div className="mb4 mr3-l">
           <div style={{ width: "310px", height: "310px" }}>
             <Image src={nikoPhoto} alt="Niko Lazaris" />
           </div>
@@ -36,7 +36,7 @@ const PhotoSection = () => {
             Niko Lazaris － Partner
           </div>
         </div>
-        <div className="ml4">
+        <div className="mb4 ml4-l">
           <div style={{ width: "310px", height: "310px" }}>
             <Image src={cyrilPhoto} alt="Cyril Engmann" />
           </div>

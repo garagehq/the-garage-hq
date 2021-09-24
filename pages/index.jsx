@@ -24,7 +24,7 @@ function HomePage() {
               Brooklyn. We are a group of tinkerers building custom solutions
               and creative applications - digital or physical. We specialize in
               custom electronics and production-ready software products. Drop us
-              a line to work together. We don&apos;t bite :)
+              a line to work together.
             </p>
           </div>
         </div>

@@ -61,7 +61,7 @@ const ServicesSection = () => {
             <Category>Process Refinement</Category>
             <Category>Knowledge Sharing</Category>
             <Category>Hiring & Training</Category>
-            <Category>Team Building</Category>
+            <Category>Development Strategy</Category>
           </div>
           <div
             className="bl br bb b--near-black w-100"

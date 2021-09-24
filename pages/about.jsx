@@ -9,7 +9,7 @@ import ContactFooter from "../components/ContactFooter";
 
 const AboutSection = () => {
   return (
-    <div className="mw7 mh3 mb5">
+    <div className="mw7 mh3 mb4">
       <p className="mt3 flex-auto">
         The Garage is a boutique engineering shop created by Niko Lazaris and
         Cyril Engmann based in Brooklyn.
@@ -26,18 +26,18 @@ const AboutSection = () => {
 
 const PhotoSection = () => {
   return (
-    <div className="mw7 mh3 mb5 flex-1">
-      <div className="flex justify-between">
-        <div className="mr2">
-          <div style={{ width: "360px", height: "360px" }}>
+    <div className="mw7 mh3 mb4 flex-1">
+      <div className="flex">
+        <div className="mr3">
+          <div style={{ width: "310px", height: "310px" }}>
             <Image src={nikoPhoto} alt="Niko Lazaris" />
           </div>
           <div className="futura-medium pv2 mt2 f6 ttu">
             Niko Lazaris － Partner
           </div>
         </div>
-        <div className="ml2">
-          <div style={{ width: "360px", height: "360px" }}>
+        <div className="ml4">
+          <div style={{ width: "310px", height: "310px" }}>
             <Image src={cyrilPhoto} alt="Cyril Engmann" />
           </div>
           <div className="futura-medium pv2 mt2 f6 ttu">

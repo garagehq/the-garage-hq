@@ -31,11 +31,6 @@ a {
   box-sizing: border-box;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
-    monospace;
-}
-
 p {
   font-size: 14px;
   line-height: 24px;
@@ -92,11 +87,13 @@ li {
 
 .layout {
   flex: 1;
+  overflow-y: scroll;
+  height: calc(90vh - 4rem);
   display: flex;
 }
 
 .source {
-  font-family: "Source Code Pro", monospace;
+  font-family: var(--font-mono), monospace;
 }
 
 .lh-extra-copy {
@@ -110,6 +107,7 @@ li {
 .left-side {
   display: flex;
   flex: 1;
+  overflow-y: scroll;
 }
 
 .flex-1 {

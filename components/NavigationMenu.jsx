@@ -21,7 +21,6 @@ const NavLink = ({ children, to }) => {
 const NavigationMenu = () => {
   return (
     <div className="navigation-menu flex mt2" style={{ marginLeft: "-34px" }}>
-      <NavLink to="/work">Work</NavLink>
       <NavLink to="/projects">Projects</NavLink>
       <NavLink to="/services">Services</NavLink>
       <NavLink to="/about">About us</NavLink>

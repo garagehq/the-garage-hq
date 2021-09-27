@@ -88,7 +88,12 @@ li {
 .layout {
   flex: 1;
   overflow-y: scroll;
-  height: calc(90vh - 4rem);
+}
+
+@media screen and (min-width: 768px) {
+  .layout {
+    height: calc(90vh - 4rem);
+  }
 }
 
 .source {
@@ -104,7 +109,8 @@ li {
 }
 
 .right-side {
-  width: 520px;
+  width: 100%;
+  max-width: 520px;
 }
 
 .left-side {
@@ -122,15 +128,25 @@ li {
   flex: 1;
 }
 
-.navigation-menu {
-  writing-mode: vertical-lr;
+@media screen and (max-width: 768px) {
+  .nav-link {
+    border-bottom: none !important;
+    margin-left: 4px;
+  }
 }
 
-.nav-link {
-  transform: rotate(180deg);
-  position: relative;
-  margin-bottom: 4px;
-  border-left: none !important;
+@media screen and (min-width: 768px) {
+  .navigation-menu {
+    writing-mode: vertical-lr;
+    margin-left: -25px;
+  }
+
+  .nav-link {
+    transform: rotate(180deg);
+    position: relative;
+    margin-bottom: 4px;
+    border-left: none !important;
+  }
 }
 
 .object-fit {

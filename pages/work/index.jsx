@@ -20,8 +20,8 @@ const Client = ({ client }) => {
 const WorkPage = ({ clients }) => {
   return (
     <Layout meta={meta}>
-      <div className="left-side flex flex-column pa4 pb0">
-        <h1 className="futura mt3 mb3 mh3">Work</h1>
+      <div className="left-side flex flex-column pa2 pa4-ns pb0-ns">
+        <h1 className="futura ma3">Work</h1>
         <div className="mw4 mb3 bb bw1 b--white mh3" />
         <div className="flex-1 mw7 mh3 mt5">
           {clients.map((client, index) => (

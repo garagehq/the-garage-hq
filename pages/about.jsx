@@ -29,7 +29,7 @@ const PhotoSection = () => {
     <div className="mw7 mh3 flex-1">
       <div className="flex flex-column flex-row-l">
         <div className="mb4 mr3-l">
-          <div style={{ width: "310px", height: "310px" }}>
+          <div style={{ maxWidth: "310px", maxHeight: "310px" }}>
             <Image src={nikoPhoto} alt="Niko Lazaris" />
           </div>
           <div className="futura-medium pv2 mt2 f6 ttu">
@@ -37,7 +37,7 @@ const PhotoSection = () => {
           </div>
         </div>
         <div className="mb4 ml4-l">
-          <div style={{ width: "310px", height: "310px" }}>
+          <div style={{ maxWidth: "310px", maxHeight: "310px" }}>
             <Image src={cyrilPhoto} alt="Cyril Engmann" />
           </div>
           <div className="futura-medium pv2 mt2 f6 ttu">
@@ -52,8 +52,8 @@ const PhotoSection = () => {
 const AboutPage = () => {
   return (
     <Layout>
-      <div className="left-side flex flex-column pa4 pb0">
-        <h1 className="futura mt3 mb3 mh3">About Us</h1>
+      <div className="left-side flex flex-column pa2 pa4-ns pb0">
+        <h1 className="futura ma3">About Us</h1>
         <div className="mw4 mb3 bb bw1 b--white mh3" />
         <AboutSection />
         <PhotoSection />

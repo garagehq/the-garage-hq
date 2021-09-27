@@ -19,54 +19,54 @@ const Category = ({ children }) => {
   return <div className="f5 bb pv3">{children}</div>;
 };
 
+const ImageSection = () => {
+  return (
+    <div
+      className="dn db-ns bl br bb b--near-black w-100"
+      style={{ maxWidth: "320px" }}
+    />
+  );
+};
+
 const ServicesSection = () => {
   return (
     <div className="mw7 mh3 mb5 flex-1">
       <div className="mb5">
         <Header>Hardware Development</Header>
         <div className="flex">
-          <div className="mr3 pr1 w-100">
+          <div className="mr3-ns pr1-ns w-100">
             <Category>Research & Development</Category>
             <Category>Draft Requirements</Category>
             <Category>3D Modeling & Printing</Category>
             <Category>Hardware Selection</Category>
             <Category>Embedded Engineering</Category>
           </div>
-          <div
-            className="bl br bb b--near-black w-100"
-            style={{ maxWidth: "320px" }}
-          />
+          <ImageSection />
         </div>
       </div>
       <div className="mb5">
         <Header>Software Development</Header>
         <div className="flex">
-          <div className="mr3 pr1 w-100">
+          <div className="mr3-ns pr1-ns w-100">
             <Category>Frontend & Backend Development</Category>
             <Category>Custom Architecture Solutions</Category>
             <Category>Services Management</Category>
             <Category>JavaScript / Node / React</Category>
             <Category>User Testing & Support</Category>
           </div>
-          <div
-            className="bl br bb b--near-black w-100"
-            style={{ maxWidth: "320px" }}
-          />
+          <ImageSection />
         </div>
       </div>
       <div className="mb5">
         <Header>Engineering Management</Header>
         <div className="flex">
-          <div className="mr3 pr1 w-100">
+          <div className="mr3-ns pr1-ns w-100">
             <Category>Process Refinement</Category>
+            <Category>Development Strategy</Category>
             <Category>Knowledge Sharing</Category>
             <Category>Hiring & Training</Category>
-            <Category>Development Strategy</Category>
           </div>
-          <div
-            className="bl br bb b--near-black w-100"
-            style={{ maxWidth: "320px" }}
-          />
+          <ImageSection />
         </div>
       </div>
     </div>
@@ -76,8 +76,8 @@ const ServicesSection = () => {
 const ServicesPage = () => {
   return (
     <Layout meta={meta}>
-      <div className="left-side flex flex-column pa4 pb0">
-        <h1 className="futura mt3 mb3 mh3">Services</h1>
+      <div className="left-side flex flex-column pa2 pa4-ns pb0">
+        <h1 className="futura ma3">Services</h1>
         <div className="mw4 mb3 bb bw1 b--white mh3" />
         <div className="mw7 mh3 mb5">
           <p className="lh-extra-copy f6 mv0 flex-auto">
@@ -98,7 +98,7 @@ const ServicesPage = () => {
       </div>
       <div className="right-side flex flex-column">
         <div className="flex flex-column flex-1">
-          <div className="flex-1 flex flex-column pt6 items-center pr6">
+          <div className="flex-1 flex flex-column pt6 items-center pa3 pr6-ns mb5 mb0-ns">
             <Image src={officePhoto} alt="Office" />
           </div>
           <ContactFooter />

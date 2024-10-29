@@ -26,7 +26,7 @@ const ProjectPage = ({ meta, project, children }) => {
           onClose={() => setShowGalleryModal(undefined)}
         />
       )}
-      <div className="left-side self-start flex flex-column pa4 pb0 h-100">
+      <div className="left-side self-start flex flex-column pa4 pb0 h-100 no-scrollbar">
         <h1 className="ibm-plex-sans ttu light-silver mt3 mb3 mh3">{project?.name}</h1>
         <div className="mw4 mb3 bb b--white-20 mh3" />
         <div className="flex flex-column flex-row-ns flex-1 mh3">

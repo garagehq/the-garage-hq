@@ -30,7 +30,7 @@ const PhotoSection = () => {
       <div className="flex flex-column flex-row-l">
         <div className="mb4 mr3-l">
           <div style={{ maxWidth: "310px", maxHeight: "310px" }}>
-            <Image src={nikoPhoto} alt="Niko Lazaris" width={310} height={310} />
+            <Image src={nikoPhoto} alt="Niko Lazaris" width={240} height={240} />
           </div>
           <div className="ibm-plex-mono light-silver pv2 mt2 f6 ttu">
             Niko Lazaris － Partner
@@ -38,7 +38,7 @@ const PhotoSection = () => {
         </div>
         <div className="mb4 ml4-l">
           <div style={{ maxWidth: "310px", maxHeight: "310px" }}>
-            <Image src={cyrilPhoto} alt="Cyril Engmann" width={310} height={310} />
+            <Image src={cyrilPhoto} alt="Cyril Engmann" width={240} height={240} />
           </div>
           <div className="ibm-plex-mono light-silver pv2 mt2 f6 ttu">
             Cyril Engmann － Partner

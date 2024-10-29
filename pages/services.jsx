@@ -76,7 +76,7 @@ const ServicesSection = () => {
 const ServicesPage = () => {
   return (
     <Layout meta={meta}>
-      <div className="left-side self-start flex flex-column pa2 pt4-ns ph4 pb0 overflow-y-scroll">
+      <div className="left-side self-start flex flex-column pa2 pt4-ns ph4 pb0 overflow-y-auto no-scrollbar h-100">
         <h1 className="ibm-plex-sans ttu light-silver ma3">Services</h1>
         <div className="mw4 mb3 bb b--white-20 mh3" />
         <div className="mw7 mh3 mb5">

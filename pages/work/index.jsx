@@ -12,7 +12,7 @@ const meta = {
 const Client = ({ client }) => {
   return (
     <Link href={`/work/${client.slug}`}>
-      <a className="db futura-medium f3 pv4 ttu bb">{client.name}</a>
+      <div className="db futura-medium f3 pv4 ttu bb">{client.name}</div>
     </Link>
   );
 };
@@ -29,10 +29,10 @@ const WorkPage = ({ clients }) => {
           ))}
         </div>
         <Link href="/">
-          <a className="ic-back back-nav w-auto pl0 pv3 mb2 mh3">
+          <div className="ic-back back-nav w-auto pl0 pv3 mb2 mh3">
             <Image src={leftArrow2} alt="Back to home" />
             <span className="pl1 ml1 futura-medium ttu">Back</span>
-          </a>
+          </div>
         </Link>
       </div>
       <div className="right-side flex flex-column">

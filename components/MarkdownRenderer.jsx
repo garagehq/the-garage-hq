@@ -6,7 +6,7 @@ const getComponent = (node) => {
       return ({ children }) => <>{children}</>;
 
     case "paragraph":
-      return ({ children }) => <p className="lh-paragraph">{children}</p>;
+      return ({ children }) => <p className="lh-paragraph ibm-plex-sans light-silver">{children}</p>;
 
     case "emphasis":
       return ({ children }) => <em>{children}</em>;
@@ -15,7 +15,7 @@ const getComponent = (node) => {
       return ({ children, depth = 2 }) => {
         const Heading = `h${depth}`;
         return (
-          <Heading className="f6 mt4 futura-medium ttu">{children}</Heading>
+          <Heading className="f5 mt4 ibm-plex-sans light-silver ttu">{children}</Heading>
         );
       };
 

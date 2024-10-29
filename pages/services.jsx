@@ -12,11 +12,11 @@ const meta = {
 };
 
 const Header = ({ children }) => {
-  return <div className="futura-medium f4 b ttu bb pv3">{children}</div>;
+  return <div className="ibm-plex-sans light-silver f4 b ttu bb b--white-20 pv3">{children}</div>;
 };
 
 const Category = ({ children }) => {
-  return <div className="f5 bb pv3">{children}</div>;
+  return <div className="f6 ibm-plex-sans light-silver bb b--white-20 pv3">{children}</div>;
 };
 
 const ImageSection = () => {
@@ -76,11 +76,11 @@ const ServicesSection = () => {
 const ServicesPage = () => {
   return (
     <Layout meta={meta}>
-      <div className="left-side flex flex-column pa2 pa4-ns pb0">
-        <h1 className="futura ma3">Services</h1>
-        <div className="mw4 mb3 bb bw1 b--white mh3" />
+      <div className="left-side self-start flex flex-column pa2 pt4-ns ph4 pb0 overflow-y-scroll">
+        <h1 className="ibm-plex-sans ttu light-silver ma3">Services</h1>
+        <div className="mw4 mb3 bb b--white-20 mh3" />
         <div className="mw7 mh3 mb5">
-          <p className="lh-extra-copy f6 mv0 flex-auto">
+          <p className="lh-extra-copy ibm-plex-sans light-silver f6 mv0 flex-auto">
             Our engineering process encompasses the full product development
             cycle － discovery, strategy, design and development. We talk to
             stakeholders to really understand the problem and constraints. Our
@@ -89,14 +89,14 @@ const ServicesPage = () => {
           </p>
         </div>
         <ServicesSection />
-        <Link href="/">
-          <a className="ic-back back-nav w-auto pl0 mh3 mb2 pv3">
+        <Link href="/" passHref>
+          <div className="ic-back back-nav w-auto pl0 mh3 mb2 pv3">
             <Image src={leftArrow2} alt="Back to home" />
-            <span className="pl1 ml1 futura-medium ttu">Back</span>
-          </a>
+            <span className="pl1 ml1 ibm-plex-mono light-silver ttu">Back</span>
+          </div>
         </Link>
       </div>
-      <div className="right-side flex flex-column">
+      <div className="right-side flex flex-column h-100">
         <div className="flex flex-column flex-1">
           <div className="flex-1 flex flex-column pt6 items-center pa3 pr6-ns mb5 mb0-ns">
             <Image src={officePhoto} alt="Office" />

@@ -85,7 +85,7 @@ const STLViewer = ({ url }) => {
 
         // Optional: add slow rotation for dynamic effect
         const autoRotate = () => {
-          mesh.rotation.z += 0.005;
+          mesh.rotation.z += 0.002;
         };
 
         // Animation loop

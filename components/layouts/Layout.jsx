@@ -3,7 +3,7 @@ import Meta from "../Meta";
 
 const Layout = ({ meta, children }) => {
   return (
-    <div className="page courier white bg-near-black relative flex flex-column items-center justify-center ph4 vh-100">
+    <div className="page courier white bg-near-black relative flex flex-column items-center justify-center ph4 vh-100 overflow-y-hidden">
       <Meta meta={meta} />
       <div className="flex flex-column flex-row-ns w-100 pv4 vh-100">
         <NavigationMenu />

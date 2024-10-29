@@ -1,11 +1,12 @@
 import { useRouter } from "next/router";
+import Link from "next/link";
 import cx from "classnames";
 
 const NavLink = ({ children, to }) => {
   const router = useRouter();
   return (
-    <div
-      onClick={() => router.push(to)}
+    <Link
+      href={to}
       className={cx(
         "f7 nav-link ibm-plex-mono ttu light-silver f6 ba b--white-20 ttu pv1 ph2 pv3-ns ph1-ns tc",
         {
@@ -14,7 +15,7 @@ const NavLink = ({ children, to }) => {
       )}
     >
       {children}
-    </div>
+    </Link>
   );
 };
 

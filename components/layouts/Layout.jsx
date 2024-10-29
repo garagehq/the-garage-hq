@@ -3,11 +3,11 @@ import Meta from "../Meta";
 
 const Layout = ({ meta, children }) => {
   return (
-    <div className="page courier white bg-black relative flex flex-column items-center justify-center pt3 pb5 pa5-m pa5-l">
+    <div className="page courier white bg-near-black relative flex flex-column items-center justify-center ph4 vh-100">
       <Meta meta={meta} />
-      <div className="flex flex-column flex-row-ns w-100">
+      <div className="flex flex-column flex-row-ns w-100 pv4 vh-100">
         <NavigationMenu />
-        <div className="layout flex flex-column flex-row-l bt bb ba-ns b--white bw1 flex w-100">
+        <div className="layout flex flex-column flex-row-l items-center bt bb ba-ns b--white-20 flex w-100 h-100">
           {children}
         </div>
       </div>

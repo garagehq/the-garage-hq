@@ -22,6 +22,26 @@ body {
   src: url("./fonts/FuturaPT-Medium.ttf");
 }
 
+@font-face {
+  font-family: "IBMPlexMono-Bold";
+  src: url("./fonts/IBMPlexMono-Bold.ttf");
+}
+
+@font-face {
+  font-family: "IBMPlexMono-Regular";
+  src: url("./fonts/IBMPlexMono-Regular.ttf");
+}
+
+@font-face {
+  font-family: "IBMPlexSans-Regular";
+  src: url("./fonts/IBMPlexSans-Regular.ttf");
+}
+
+@font-face {
+  font-family: "IBMPlexSans-Bold";
+  src: url("./fonts/IBMPlexSans-Bold.ttf");
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -75,6 +95,22 @@ li {
 
 .futura-medium {
   font-family: "FuturaPT-Medium";
+}
+
+.ibm-plex-mono-bold {
+  font-family: "IBMPlexMono-Bold";
+}
+
+.ibm-plex-mono {
+  font-family: "IBMPlexMono-Regular";
+}
+
+.ibm-plex-sans {
+  font-family: "IBMPlexSans-Regular";
+}
+
+.ibm-plex-sans-bold {
+  font-family: "IBMPlexSans-Bold";
 }
 
 .f1 {

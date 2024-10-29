@@ -21,7 +21,7 @@ const Project = ({ project }) => {
 const ProjectPage = ({ projects }) => {
   return (
     <Layout meta={meta}>
-      <div className="left-side flex flex-column pa2 pa4-ns pb0-ns">
+      <div className="left-side flex flex-column pa2 pa4-ns pb0-ns h-100">
         <h1 className="futura ma3">Projects</h1>
         <div className="mw4 mb3 bb bw1 b--white mh3" />
         <div className="flex-1 mw7 mh3 mt5">
@@ -36,7 +36,7 @@ const ProjectPage = ({ projects }) => {
           </a>
         </Link>
       </div>
-      <div className="right-side flex flex-column">
+      <div className="right-side flex flex-column h-100">
         <div className="flex-1 flex flex-column pt6 items-center"></div>
         <ContactFooter />
       </div>

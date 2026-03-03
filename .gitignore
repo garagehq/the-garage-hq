@@ -32,3 +32,14 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+# Auto-added by Marisol pipeline
+__pycache__/
+*.pyc
+.pytest_cache/
+*.o
+*.so
+debug_*.py
+.cache/
+dist/
+*.egg-info/

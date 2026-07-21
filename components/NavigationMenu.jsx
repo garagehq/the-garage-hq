@@ -22,7 +22,9 @@ const NavLink = ({ children, to }) => {
 const NavigationMenu = () => {
   return (
     <div className="navigation-menu flex mt2">
+      {/* Projects section hidden until content is refreshed
       <NavLink to="/projects">Projects</NavLink>
+      */}
       <NavLink to="/services">Services</NavLink>
       <NavLink to="/about">About us</NavLink>
     </div>

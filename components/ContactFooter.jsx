@@ -4,8 +4,13 @@ const ContactFooter = () => {
       <a className="ic-email light-silver" href="mailto:hello@thegarage.dev">
         hello@thegarage.dev
       </a>
-      <a className="ic-phone light-silver" href="tel:+16072845348">
-        +1-607-BUILD-IT
+      <a
+        className="ic-instagram light-silver"
+        href="https://www.instagram.com/garage.hq"
+        target="_blank"
+        rel="noreferrer"
+      >
+        @garage.hq
       </a>
     </div>
   );

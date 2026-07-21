@@ -58,6 +58,19 @@ const ServicesSection = () => {
         </div>
       </div>
       <div className="mb5">
+        <Header>Cybersecurity & Reverse Engineering</Header>
+        <div className="flex">
+          <div className="mr3-ns pr1-ns w-100">
+            <Category>Hardware & Firmware Reverse Engineering</Category>
+            <Category>Binary Analysis & Vulnerability Research</Category>
+            <Category>Embedded Device Security Assessments</Category>
+            <Category>RFID & Wireless Security</Category>
+            <Category>Penetration Testing & Red Teaming</Category>
+          </div>
+          <ImageSection />
+        </div>
+      </div>
+      <div className="mb5">
         <Header>Engineering Management</Header>
         <div className="flex">
           <div className="mr3-ns pr1-ns w-100">

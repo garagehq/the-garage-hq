@@ -43,6 +43,8 @@ const WorkPage = ({ clients }) => {
   );
 };
 
-WorkPage.getInitialProps = () => ({ clients: clients });
+export function getStaticProps() {
+  return { props: { clients } };
+}
 
 export default WorkPage;

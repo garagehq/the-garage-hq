@@ -43,6 +43,8 @@ const ProjectPage = ({ projects }) => {
   );
 };
 
-ProjectPage.getInitialProps = () => ({ projects: projects });
+export function getStaticProps() {
+  return { props: { projects } };
+}
 
 export default ProjectPage;

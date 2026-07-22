@@ -8,44 +8,65 @@ const STLViewer = ({ url }) => {
   const mountRef = useRef(null);
 
   useEffect(() => {
-    // Scene setup
+    const mount = mountRef.current;
+
+    // Size everything to the CONTAINER, not the window. The old code rendered the
+    // ASCII effect at full window size with the window's aspect ratio, so on a
+    // phone the logo was (a) distorted by the tall/narrow portrait aspect and
+    // (b) clipped, because the effect was 100vh tall inside a much shorter banner.
+    // Measuring the container gives the logo the right aspect and lets it fill —
+    // and stay centered — at any size or orientation.
+    const size = () => ({
+      w: Math.max(1, mount.clientWidth),
+      h: Math.max(1, mount.clientHeight),
+    });
+    let { w, h } = size();
+
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x000000);
 
-    // Camera setup
-    const camera = new THREE.PerspectiveCamera(
-      75,
-      window.innerWidth / window.innerHeight,
-      0.1,
-      1000
-    );
-    camera.position.set(0, -22, 0); // Adjusted camera position to better see axes
-    camera.lookAt(0, 0, 0);
+    const FOV = 75;
+    const MODEL_SIZE = 15; // the mesh is scaled to ~15 units below
+    const FILL = 0.7; // logo fills ~70% of the tighter axis, at any aspect
+    const camera = new THREE.PerspectiveCamera(FOV, w / h, 0.1, 1000);
 
-    // Renderer setup
+    // Pull the camera back just enough that the logo fills the SAME fraction of
+    // the frame regardless of shape. Vertical FOV alone made the logo tiny on a
+    // wide-short landscape banner and near edge-to-edge on the tall desktop
+    // column; fitting to the tighter axis keeps it consistent everywhere.
+    const fitCamera = () => {
+      const aspect = w / h;
+      const halfFov = (FOV / 2) * (Math.PI / 180);
+      let visibleHeight = MODEL_SIZE / FILL; // enough for a vertical fit
+      if (aspect < 1) visibleHeight /= aspect; // width is tighter → zoom out more
+      const dist = visibleHeight / (2 * Math.tan(halfFov));
+      camera.aspect = aspect;
+      camera.position.set(0, -dist, 0);
+      camera.lookAt(0, 0, 0);
+      camera.updateProjectionMatrix();
+    };
+    fitCamera();
+
     const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setSize(w, h);
 
-    // ASCII effect setup with more characters for better detail
     const effect = new AsciiEffect(renderer, ' .-+', { invert: true });
-    effect.setSize(window.innerWidth, window.innerHeight);
+    effect.setSize(w, h);
     effect.domElement.style.color = '#aaaaaa';
     effect.domElement.style.backgroundColor = '#111111';
     effect.domElement.style.fontFamily = 'monospace';
     effect.domElement.style.fontSize = '12px';
     effect.domElement.style.lineHeight = '12px';
     effect.domElement.style.letterSpacing = '0px';
-    mountRef.current.appendChild(effect.domElement);
+    mount.appendChild(effect.domElement);
 
-    // Lighting
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.5); // Increased intensity
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
     scene.add(ambientLight);
 
     const directionalLight = new THREE.DirectionalLight(0xffffff, 0.7);
-    directionalLight.position.set(1, 1, 1); // Adjusted light position
+    directionalLight.position.set(1, 1, 1);
     scene.add(directionalLight);
 
-    // Add OrbitControls
     const controls = new OrbitControls(camera, effect.domElement);
     controls.enableDamping = true;
     controls.enablePan = false;
@@ -53,7 +74,8 @@ const STLViewer = ({ url }) => {
     controls.enableRotate = false;
     controls.dampingFactor = 0.05;
 
-    // Load STL file
+    let mesh = null;
+    let raf = null;
     const loader = new STLLoader();
     loader.load(
       url,
@@ -61,73 +83,70 @@ const STLViewer = ({ url }) => {
         const material = new THREE.MeshPhongMaterial({
           color: 0xcccccc,
           specular: 0x111111,
-          shininess: 200
+          shininess: 200,
         });
-        const mesh = new THREE.Mesh(geometry, material);
+        mesh = new THREE.Mesh(geometry, material);
 
-        // Center the model
+        // Center the model at the origin. The camera looks at the origin, so with
+        // the effect sized to the container the logo is automatically centered in
+        // the frame at every aspect ratio — no per-viewport x nudge needed (the
+        // old -9 offset is what shoved it off the left edge on phones).
         geometry.computeBoundingBox();
         const boundingBox = geometry.boundingBox;
         const center = new THREE.Vector3();
         boundingBox.getCenter(center);
         mesh.position.sub(center);
-        // On desktop the logo lives in a wide left column, so it's nudged left
-        // (-9) to sit centered within that column. On a narrow phone there is no
-        // side column — the same offset shoved the logo off the left edge, so
-        // center it (0) there instead.
-        mesh.position.x = window.innerWidth < 768 ? 0 : -9;
 
-        // Scale model to fit view but keep it smaller than axes
         const maxDim = Math.max(
           boundingBox.max.x - boundingBox.min.x,
           boundingBox.max.y - boundingBox.min.y,
           boundingBox.max.z - boundingBox.min.z
         );
-        const scale = 15 / maxDim; // Reduced scale to make model smaller than axes
+        const scale = 15 / maxDim;
         mesh.scale.set(scale, scale, scale);
         scene.add(mesh);
 
-        // Optional: add slow rotation for dynamic effect
-        const autoRotate = () => {
-          mesh.rotation.z += 0.002;
-        };
-
-        // Animation loop
         const animate = () => {
-          requestAnimationFrame(animate);
-          autoRotate();
+          raf = requestAnimationFrame(animate);
+          mesh.rotation.z += 0.002;
           controls.update();
           effect.render(scene, camera);
         };
         animate();
       },
-      (xhr) => {
-        console.log((xhr.loaded / xhr.total) * 100 + '% loaded');
-      },
+      undefined,
       (error) => {
         console.error('Error loading STL:', error);
       }
     );
 
-    // Handle window resize
+    // Re-fit to the container whenever it changes size — orientation flips, the
+    // 960px layout breakpoint, browser resize. ResizeObserver catches container
+    // resizes a window 'resize' listener would miss (e.g. the media-query flip
+    // from banner to full-height doesn't fire a window resize).
     const handleResize = () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      effect.setSize(window.innerWidth, window.innerHeight);
+      ({ w, h } = size());
+      renderer.setSize(w, h);
+      effect.setSize(w, h);
+      fitCamera(); // re-fit for the new aspect (orientation flip, layout change)
     };
+    const ro =
+      typeof ResizeObserver !== 'undefined' ? new ResizeObserver(handleResize) : null;
+    if (ro) ro.observe(mount);
     window.addEventListener('resize', handleResize);
 
-    // Cleanup
     return () => {
+      if (raf) cancelAnimationFrame(raf);
+      if (ro) ro.disconnect();
       window.removeEventListener('resize', handleResize);
-      mountRef.current?.removeChild(effect.domElement);
+      mount?.removeChild(effect.domElement);
       effect.domElement.remove();
       renderer.dispose();
     };
   }, [url]);
 
-  // Height is class-driven (see .stl-viewer in globals.css) so it can shrink on
-  // mobile — a full 100vh logo pushed the title/description below the fold.
+  // Height is class-driven (see .stl-viewer in globals.css): full-height on
+  // desktop, a shorter banner on mobile so the title/description sit above the fold.
   return <div ref={mountRef} className="stl-viewer" />;
 };
 

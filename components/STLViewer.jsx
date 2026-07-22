@@ -71,7 +71,11 @@ const STLViewer = ({ url }) => {
         const center = new THREE.Vector3();
         boundingBox.getCenter(center);
         mesh.position.sub(center);
-        mesh.position.x = -9;
+        // On desktop the logo lives in a wide left column, so it's nudged left
+        // (-9) to sit centered within that column. On a narrow phone there is no
+        // side column — the same offset shoved the logo off the left edge, so
+        // center it (0) there instead.
+        mesh.position.x = window.innerWidth < 768 ? 0 : -9;
 
         // Scale model to fit view but keep it smaller than axes
         const maxDim = Math.max(
@@ -122,7 +126,9 @@ const STLViewer = ({ url }) => {
     };
   }, [url]);
 
-  return <div ref={mountRef} style={{ width: '100%', height: '100vh' }} />;
+  // Height is class-driven (see .stl-viewer in globals.css) so it can shrink on
+  // mobile — a full 100vh logo pushed the title/description below the fold.
+  return <div ref={mountRef} className="stl-viewer" />;
 };
 
 export default STLViewer;

@@ -66,7 +66,7 @@ const AboutPage = () => {
       </div>
       <div className="right-side flex flex-column h-100">
         <div className="flex flex-column flex-1 ph4">
-          <div className="flex-1 flex flex-column items-center pt6 mt3 pb3 mr4">
+          <div className="flex-1 flex flex-column items-center pt4 pt6-ns mt3 pb3 mr3 mr4-ns">
             <Image
               src={buildingPhoto}
               alt="Building"

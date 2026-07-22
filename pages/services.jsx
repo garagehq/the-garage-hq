@@ -30,8 +30,8 @@ const ImageSection = () => {
 
 const ServicesSection = () => {
   return (
-    <div className="mw7 mh3 mb5 flex-1">
-      <div className="mb5">
+    <div className="mw7 mh3 mb4 mb5-ns flex-1">
+      <div className="mb4 mb5-ns">
         <Header>Hardware Development</Header>
         <div className="flex">
           <div className="mr3-ns pr1-ns w-100">
@@ -44,7 +44,7 @@ const ServicesSection = () => {
           <ImageSection />
         </div>
       </div>
-      <div className="mb5">
+      <div className="mb4 mb5-ns">
         <Header>Software Development</Header>
         <div className="flex">
           <div className="mr3-ns pr1-ns w-100">
@@ -57,7 +57,7 @@ const ServicesSection = () => {
           <ImageSection />
         </div>
       </div>
-      <div className="mb5">
+      <div className="mb4 mb5-ns">
         <Header>Cybersecurity & Reverse Engineering</Header>
         <div className="flex">
           <div className="mr3-ns pr1-ns w-100">
@@ -70,7 +70,7 @@ const ServicesSection = () => {
           <ImageSection />
         </div>
       </div>
-      <div className="mb5">
+      <div className="mb4 mb5-ns">
         <Header>Engineering Management</Header>
         <div className="flex">
           <div className="mr3-ns pr1-ns w-100">
@@ -90,9 +90,9 @@ const ServicesPage = () => {
   return (
     <Layout meta={meta}>
       <div className="left-side self-start flex flex-column pa2 pt4-ns ph4-ns pb0 overflow-y-auto-ns no-scrollbar h-100">
-        <h1 className="ibm-plex-sans ttu light-silver mh3 mt5 ma3-ns">Services</h1>
+        <h1 className="ibm-plex-sans ttu light-silver mh3 mt4 mb2 ma3-ns">Services</h1>
         <div className="mw4 mb3 bb b--white-20 mh3" />
-        <div className="mw7 mh3 mb5">
+        <div className="mw7 mh3 mb4 mb5-ns">
           <p className="lh-extra-copy ibm-plex-sans light-silver f6 mv0 flex-auto">
             Our engineering process encompasses the full product development
             cycle － discovery, strategy, design and development. We talk to
@@ -111,7 +111,7 @@ const ServicesPage = () => {
       </div>
       <div className="right-side flex flex-column h-100">
         <div className="flex flex-column flex-1">
-          <div className="flex-1 flex flex-column pt6 items-center pa3 pr6-ns mb5 mb0-ns">
+          <div className="flex-1 flex flex-column pt4 pt6-ns items-center pa3 pr6-ns mb4 mb0-ns">
             <Image src={officePhoto} alt="Office" />
           </div>
           <ContactFooter />

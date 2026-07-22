@@ -75,6 +75,15 @@ canvas {
   display: block;
   width: 810px;
   height: 810px;
+  max-width: 100%; /* never force horizontal overflow on small screens */
+}
+
+/* The ASCII/3D logo viewport. Full height on desktop; a shorter banner on mobile
+   so the home page's title + description sit above the fold instead of below a
+   full-screen logo. */
+.stl-viewer {
+  width: 100%;
+  height: 100vh;
 }
 
 h2 {
@@ -135,7 +144,13 @@ li {
     scrollbar-width: none;  /* Firefox */
 }
 
-@media screen and (min-width: 768px) {
+/* The single-screen desktop layout (side-by-side columns with a fixed height and
+   internal scroll) only kicks in once the columns actually sit side by side at
+   960px. Below that the .layout stacks and must flow at natural height — see the
+   max-width:959px block. Previously this fixed height started at 768px while the
+   columns didn't split until 960px, so two full-height panels overlapped on
+   tablets and in landscape. */
+@media screen and (min-width: 960px) {
   .layout {
     height: calc(90vh - 4rem);
   }
@@ -162,7 +177,7 @@ li {
   display: flex;
 }
 
-@media screen and (min-width: 768px) {
+@media screen and (min-width: 960px) {
   .left-side {
     overflow-y: scroll;
     flex: 1;
@@ -173,14 +188,17 @@ li {
   flex: 1;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 959px) {
   .nav-link {
     border-bottom: none !important;
     margin-left: 4px;
   }
 }
 
-@media screen and (min-width: 768px) {
+/* The vertical (rotated) nav is a LEFT SIDEBAR — it only makes sense once the
+   layout is side-by-side at 960px. Below that the nav sits on top horizontally
+   (a rotated nav stacked above content was a big part of the broken landscape). */
+@media screen and (min-width: 960px) {
   .navigation-menu {
     writing-mode: vertical-lr;
     margin-left: -25px;
@@ -347,4 +365,67 @@ canvas {
   font-family: "FuturaPT-Medium";
   font-size: 12px;
   border: 1px solid white;
+}
+
+/* ── Stacked layout (phones, small tablets, and landscape) ─────────────────
+   Below 960px the two columns stack. The desktop design pins everything to the
+   viewport (vh-100 / h-100 / a fixed .layout height) for a single no-scroll
+   screen — but once the panels stack, two full-height panels overlap (the
+   contact footer landed on top of the copy; the building photo covered the
+   partner photo + Back link). Here we release those fixed heights so the page
+   flows at natural height and simply scrolls. This is the core responsive fix. */
+@media screen and (max-width: 959px) {
+  /* Let the whole page grow with its content instead of being clamped to 100vh. */
+  .page {
+    height: auto !important;
+    min-height: 100vh;
+    justify-content: flex-start;
+  }
+  .page-inner {
+    height: auto !important;
+    flex-direction: column !important; /* nav on top, content below — no side-by-side */
+  }
+  .layout {
+    height: auto !important;
+    overflow-y: visible !important;
+    flex-direction: column !important; /* left-side above right-side */
+  }
+  /* The panels size to their content and stack — this is what stops the overlap. */
+  .left-side,
+  .right-side {
+    height: auto !important;
+    flex: none !important;
+    overflow: visible !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .navigation-menu {
+    /* 1.25rem + the nav-link's 4px left margin ≈ the content gutter (pa2 0.5rem
+       + mh3 1rem = 1.5rem), so the nav boxes line up under the page headings. */
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    box-sizing: border-box;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-left: 0;
+  }
+
+  .stl-viewer {
+    height: 45vh;
+    min-height: 240px;
+    max-height: 380px;
+  }
+
+  /* Keep the home logo column full-width on phones (it was pinned to 60%). */
+  .left-side .w-60 {
+    width: 100% !important;
+  }
+
+  /* The contact footer's left border reads as a stray hairline when it spans the
+     full width — the top border alone is enough to separate it. */
+  .contact-footer {
+    border-left: 0 !important;
+  }
 }
